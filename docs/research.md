@@ -46,7 +46,7 @@ Two KPLC reports are on YouTube and can be embedded. Both were played inside the
 | Amazon rating | 5.0 from 12 ratings, checked on 5 December 2026 |
 | Cover | `img/book-cover.jpg` in this repo is the published cover |
 
-In Practical Boat Owner, Alex says he wrote the book about the voyage that led up to the rescue, in the hope of funding the recovery of the boat. The current site has a longer blurb in `_includes/book_section.html`.
+The book tells the story of the voyage up to the rescue. In his Practical Boat Owner article, Alex says he hopes it will help to pay for getting the boat back. The current site has a longer blurb in `_includes/book_section.html`.
 
 ## The story in ten steps
 
@@ -80,7 +80,7 @@ The first two rows and the last one are questions for Alex. They are listed in [
 
 ## Looked for and not found
 
-- Coverage in the British press, podcasts, radio, or videos other than the two KPLC reports. The search on YouTube itself had to be cut short, so there may be more video than is listed here.
+- Coverage in the British press (searched for the Falmouth Packet, Cornwall Live and the BBC), podcasts or interviews, local news from the Port Arthur area, and videos other than the two KPLC reports. The search on YouTube itself had to be cut short, so there may be more video than is listed here.
 - The original report of an earlier rescue episode on the Rio Dulce, which the Best of SWLA feature describes. Without it, the episode was left out of the mockups.
 - Photos of the repair work in Texas. There are none in the repo.
 

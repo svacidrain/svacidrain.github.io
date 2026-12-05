@@ -67,13 +67,13 @@ Then open <http://127.0.0.1:4000>. The repo has no Gemfile. GitHub Pages builds 
 - GitHub Pages publishes Markdown files as pages, even when they have no front matter. `README.md` and `docs/` are therefore listed under `exclude` in `_config.yml`. Put new documentation inside `docs/`, or add it to that list.
 - The mockups carry `noindex,nofollow` and the homepage does not link to them. Anyone who has the address can still open them.
 
-## Making changes
+## How the redesign work is done
 
-`main` is the live site, so changes go through an issue, a branch and a pull request:
+`main` is the live site. The work on the redesign therefore goes through an issue, a branch and a pull request, so that nothing is published before someone has looked at it:
 
-1. Open an issue that says what should change and why.
-2. Branch from `main` as `<type>/<issue number>-<short-name>`, for example `docs/4-document-mockups`.
-3. Commit with [Conventional Commits](https://www.conventionalcommits.org/) messages and open a pull request that closes the issue.
+1. An issue says what should change and why.
+2. A branch from `main` holds the change. It is named `<type>/<issue number>-<short-name>`, for example `docs/4-document-mockups`.
+3. Commits follow [Conventional Commits](https://www.conventionalcommits.org/). A pull request closes the issue.
 4. Merging the pull request publishes the change.
 
 ## Licence
