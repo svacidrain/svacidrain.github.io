@@ -1,0 +1,131 @@
+# Concept mockups
+
+Three design concepts for a new svacidrain.com. They exist so that Alex can choose a style and react to the content. The current site presents the boat as a place to stay; the concepts present Alex as author, sailor and speaker.
+
+**Status (December 2026):** live as unlisted pages, waiting for Alex's choice. His answer and the open questions are tracked in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3). Building the chosen concept has not been planned yet.
+
+The facts and sources behind the copy are in [research.md](research.md).
+
+## The three concepts
+
+| | 01 Story | 02 Journal | 03 Forty |
+|---|---|---|---|
+| File | `acid-rain-story.html` | `acid-rain-journal.html` | `acid-rain-forty.html` |
+| Live page | [open](https://www.svacidrain.com/acid-rain-story.html) | [open](https://www.svacidrain.com/acid-rain-journal.html) | [open](https://www.svacidrain.com/acid-rain-forty.html) |
+| Look | Cream background, dark green text, serif headings | White background, terracotta accent, a dark photo rail fixed on the left | Dark teal background, gold accent, bold sans-serif headings |
+| Layout modelled on | HTML5 UP "Story" | Jekyll Themes "Journal" | HTML5 UP "Forty" |
+| Opening | Headline beside a portrait of Alex on deck | Photo rail with Alex at the mast and a quote; headline in the right column | Full-width photo of the boat at anchor, with a band of four numbers |
+| Headline | "I sailed away in search of freedom. Life had other plans." | "The sea. The struggle. The second chance." | "There is always another horizon." |
+| Its own block | A timeline, "The voyage so far": ten steps from 1990 to 2026 | The press as a dated logbook, "Cuttings & film" | The numbers band, a "Life aboard" block and an "As featured in" strip |
+| Press | Two videos, then a reading list, newest first | Alex's own magazine piece on top, then six dated entries, oldest first, with the videos inside their entries | Two videos, then seven tiles, newest first |
+
+Each file says in its footer note that it is an independent HTML concept modelled on the layout of the named theme, and that it does not contain the theme's files. If the real build uses one of those themes itself, check its licence first.
+
+## What every page contains
+
+The three pages share most of their content, so the choice is about presentation. In page order:
+
+1. **Concept switcher.** A bar at the top that links the three pages to each other.
+2. **Header and navigation.** Home, My story, The book, Press, The rebuild, Speaking, and a button "Book Alex to speak".
+3. **Opening** with headline and two buttons (speaking, book).
+4. **The Acid Rain story.** A short introduction and three chapters: The adventure, The fight for survival, The second chance. Each chapter has a photo.
+5. **Talks & events.** What Alex speaks about, the format, one credit and an enquiry link by email.
+6. **The book.** Cover, title and subtitle, a short blurb, publisher, date, page count, links to the paperback and the Kindle edition, and the Amazon rating with the date it was checked.
+7. **Press.** Seven published pieces and two television reports as videos. See [research.md](research.md) for the list.
+8. **The next chapter.** The rebuild of the boat.
+9. **Footer** with the contact email.
+10. **Preview note.** A fold-out line at the bottom that says what the page is and where its content comes from.
+
+What differs between the pages, apart from the look:
+
+- **Story** adds a pull quote and the ten-step timeline between the chapters and the speaking block.
+- **Journal** adds a strip of two photos to the introduction, and features the Practical Boat Owner article above the logbook as "in Alex's own words".
+- **Forty** adds the numbers band (38 ft, 1990, 600 miles, 6 weeks), the block "Life aboard: Fifty euros a month" and the "As featured in" strip, and puts a portrait of Alex into the speaking block.
+
+Each page carries one short quote from Alex, with the piece it comes from: Story quotes the American Press (May 2025), Journal quotes Practical Boat Owner, Forty quotes KPLC 7 News (May 2025).
+
+## Photos
+
+All photos come from the repo. Nothing is loaded from another site.
+
+| Photo | Size | 01 Story | 02 Journal | 03 Forty |
+|---|---|---|---|---|
+| `new/Alex_fixing_a_broken_jib_pole_with_a_sneaker.jpg` | 3024×4032, 943 KB | Opening | Introduction | Speaking |
+| `new/Alex_after_buying_and_restoring_Acid_Rain.jpg` | 899×1599, 135 KB | Timeline | Photo rail | not used |
+| `new/Sailing_with_friends.jpeg.jpg` | 4160×3120, 785 KB | Timeline | Introduction | Life aboard |
+| `new/Acid_Rain_crossing_from_Portugal_to_Canaries.jpg` | 1024×683, 57 KB | Chapter 1 | Chapter 1 | Chapter 1 |
+| `new/Ales_with_brain_hemmorage_in_the_hospital.png` | 728×934, 941 KB | Chapter 2 | Chapter 2 | Chapter 2 |
+| `new/Acid_Rain_found_in_Louisiana.jpg` | 768×1024, 74 KB | Chapter 3 | Chapter 3 | Chapter 3 |
+| `img/book-cover.jpg` | 1224×1796, 427 KB | Book | Book | Book |
+| `new/Acid_Rain_washed_up_on_the_beach_Alex_doing_yoga.jpg` | 1239×1600, 211 KB | Rebuild | Rebuild | Rebuild |
+| `img/header-bg.jpg` | 1900×1159, 537 KB | not used | not used | Opening |
+
+Notes:
+
+- `img/book-cover.jpg` is the published cover of the book. It was already in the repo.
+- `img/header-bg.jpg` is the only photo wide enough for a full-width opening. That is why Forty uses it.
+- The beach photo is also the artwork of the book cover. The press block sits between the book and the rebuild section to keep the two apart.
+- Not used: `new/Sailing_with_friends.jpeg` (a different photo from `Sailing_with_friends.jpeg.jpg`, despite the name), and the photos in `img/team/` and `img/experiences/`, which are too small (225 and 600 pixels wide).
+- The file names in `new/` are as delivered, including a spelling mistake in the hospital photo's name. They were left alone so that the mockups and the delivered files match.
+- Crops are set per photo with `object-fit: cover` and an `object-position` chosen by eye, so that faces and the boat stay in the frame. In Forty, the photo of chapter 1 is also enlarged (`transform: scale(1.5)`) so that the boat stays clear of the text.
+
+## How the pages are made
+
+- **One file per concept.** CSS and a few lines of JavaScript are inside the HTML file. There is no build step and no shared stylesheet, so a concept can be opened, sent or deleted on its own.
+- **No requests to other sites on load.** No web fonts, no analytics, no external scripts. Headings use fonts that are already on the reader's device.
+- **Videos load on click.** Each video is first shown as a panel with the title and a play button. Only when the reader presses play does the page load the player, from `youtube-nocookie.com`. Until then, nothing is requested from YouTube. Each video block also links to the report on KPLC and to the video on YouTube.
+- **Hidden from search engines.** Each page has `<meta name="robots" content="noindex,nofollow">`, and the homepage does not link to them.
+- **Served as they are.** The files have no front matter, so GitHub Pages copies them without changing them.
+
+## Rules for other people's material
+
+These rules were applied to all three pages and should carry over to the real site:
+
+- A press piece appears as outlet, date, headline and a one-line summary. The headline links to the original. The summary is written for this site, not copied.
+- At most one short quote per page, with its source.
+- No press photos, no outlet logos (names appear as text) and no review texts from Amazon.
+- The three KPLC links that were supplied for this work appear on every page: the report of April 2026, the report of 23 May 2025 and the video page of 6 May 2025.
+
+Left out on purpose:
+
+- A donation link. Whether Alex wants one is an open question in issue #3.
+- A phone number that one television report printed.
+- An earlier rescue episode on the Rio Dulce that one magazine feature describes. The original report it refers to could not be found.
+- "Upcoming talks". No dates are known.
+
+## Decisions
+
+- **Facts follow Alex's own account** in Practical Boat Owner where the press disagrees. See "Where the sources disagree" in [research.md](research.md).
+- **Careful dates.** The pages say "six weeks later" for the day the boat was found, and give the KPLC reports by month and year only.
+- **Click-to-play videos** instead of embedded players that load with the page. No request goes to a third party before the reader chooses to play, and the page loads faster.
+- **Fonts from the device** instead of web fonts. Choosing typefaces belongs to the build of the concept that Alex picks.
+- **One signature block per concept** (timeline, logbook, numbers), so that Alex also sees three ways to treat the content.
+
+## Known limits
+
+These are fine for a mockup and should be fixed in the real build:
+
+- **Page weight.** The photos are the original files, not resized. Story and Journal load about 3.6 MB, Forty about 4 MB. The three largest photos are between 0.8 and 1 MB each.
+- **Copy that came with the concept files** was kept and not checked against a source: the headlines, the introduction, the chapter lines, the talk format, the quote on Journal's photo rail and the contact email. The timeline, the numbers, the press summaries and the book details were written from the sources in [research.md](research.md).
+- **The Amazon rating is a snapshot** (5.0 from 12 ratings, checked on 5 December 2026).
+- **Tested in Chrome only**, at desktop width and at 390 pixels. No accessibility or performance review was done.
+
+Parts that exist only for the preview and must not move into the real site: the concept switcher, the preview note and the `noindex` tag.
+
+## How they were tested
+
+Before the pages went live (pull request #2):
+
+- Every image loads on each page, at desktop width and at 390 pixels, with no horizontal scrolling.
+- No errors in the browser console on a fresh load.
+- Both videos play inside each of the three pages.
+- All twelve external links answer with status 200. The two Amazon links were also opened to confirm that they show the paperback and the Kindle edition of the book.
+- A Jekyll build copies the three files unchanged and publishes `new/`.
+
+After the merge, the three live pages were opened once more: photos load, a video plays, and the homepage has no link to them.
+
+## History
+
+- Issue [#1](https://github.com/svacidrain/svacidrain.github.io/issues/1) and pull request [#2](https://github.com/svacidrain/svacidrain.github.io/pull/2): the mockups were filled with photos, press and video. The first commit of that pull request holds the three concept files as they were received, with placeholders instead of photos.
+- Issue [#3](https://github.com/svacidrain/svacidrain.github.io/issues/3): Alex's choice and the open questions.
+- Issue [#4](https://github.com/svacidrain/svacidrain.github.io/issues/4): this documentation.
