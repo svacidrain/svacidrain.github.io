@@ -39,3 +39,9 @@ address:
 # Build settings
 markdown: kramdown
 permalink: pretty
+
+# Repo documentation is not part of the website. Without this, GitHub Pages
+# publishes every Markdown file as a page.
+exclude:
+  - README.md
+  - docs
