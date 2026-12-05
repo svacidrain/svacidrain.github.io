@@ -31,6 +31,15 @@ Two KPLC reports are on YouTube and can be embedded. Both were played inside the
 | The first report, May 2025 | `F4aSdG1jKeU` | <https://www.youtube.com/watch?v=F4aSdG1jKeU> |
 | The lift off the beach, May 2025 | `AXo0FQj9-cA` | <https://www.youtube.com/watch?v=AXo0FQj9-cA> |
 
+## Alex's own channels
+
+| Channel | Address |
+|---|---|
+| Instagram | <https://www.instagram.com/sv.acid.rain/> |
+| Facebook | <https://www.facebook.com/kurt.fisher.547> |
+
+Both are the addresses that the current site links to in its footer (`social` in `_config.yml`). The mockups link to them in the header, the opening, the rebuild section and the footer.
+
 ## The book
 
 | | |

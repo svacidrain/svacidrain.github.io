@@ -26,21 +26,23 @@ Each file says in its footer note that it is an independent HTML concept modelle
 The three pages share most of their content, so the choice is about presentation. In page order:
 
 1. **Concept switcher.** A bar at the top that links the three pages to each other.
-2. **Header and navigation.** Home, My story, The book, Press, The rebuild, Speaking, and a button "Book Alex to speak".
-3. **Opening** with headline and two buttons (speaking, book).
+2. **Header and navigation.** Home, My story, The book, Press, The rebuild, Speaking, two icons for Instagram and Facebook, and a button "Book Alex to speak".
+3. **Opening** with headline, two buttons (speaking, book) and a line "Follow the voyage" with links to Instagram and Facebook.
 4. **The Acid Rain story.** A short introduction and three chapters: The adventure, The fight for survival, The second chance. Each chapter has a photo.
 5. **Talks & events.** What Alex speaks about, the format, one credit and an enquiry link by email.
 6. **The book.** Cover, title and subtitle, a short blurb, publisher, date, page count, links to the paperback and the Kindle edition, and the Amazon rating with the date it was checked.
 7. **Press.** Seven published pieces and two television reports as videos. See [research.md](research.md) for the list.
-8. **The next chapter.** The rebuild of the boat.
-9. **Footer** with the contact email.
+8. **The next chapter.** The rebuild of the boat, with two buttons to follow it on Instagram and Facebook.
+9. **Footer** with the contact email and the two social links.
 10. **Preview note.** A fold-out line at the bottom that says what the page is and where its content comes from.
 
 What differs between the pages, apart from the look:
 
 - **Story** adds a pull quote and the ten-step timeline between the chapters and the speaking block.
-- **Journal** adds a strip of two photos to the introduction, and features the Practical Boat Owner article above the logbook as "in Alex's own words".
+- **Journal** adds a strip of two photos to the introduction, and features the Practical Boat Owner article above the logbook as "in Alex's own words". On wide screens it repeats the two social links at the foot of the photo rail, where they stay in view while the page scrolls.
 - **Forty** adds the numbers band (38 ft, 1990, 600 miles, 6 weeks), the block "Life aboard: Fifty euros a month" and the "As featured in" strip, and puts a portrait of Alex into the speaking block.
+
+**Social links.** Instagram and Facebook are linked four times on every page: in the header, in the opening, in the rebuild section and in the footer. The addresses are the two that the current site has in its footer: `https://www.instagram.com/sv.acid.rain/` and `https://www.facebook.com/kurt.fisher.547`.
 
 Each page carries one short quote from Alex, with the piece it comes from: Story quotes the American Press (May 2025), Journal quotes Practical Boat Owner, Forty quotes KPLC 7 News (May 2025).
 
@@ -74,6 +76,7 @@ Notes:
 - **One file per concept.** CSS and a few lines of JavaScript are inside the HTML file. There is no build step and no shared stylesheet, so a concept can be opened, sent or deleted on its own.
 - **No requests to other sites on load.** No web fonts, no analytics, no external scripts. Headings use fonts that are already on the reader's device.
 - **Videos load on click.** Each video is first shown as a panel with the title and a play button. Only when the reader presses play does the page load the player, from `youtube-nocookie.com`. Until then, nothing is requested from YouTube. Each video block also links to the report on KPLC and to the video on YouTube.
+- **Social links are plain links.** The two icons are drawn inside the page as inline SVG. No feed is embedded, and nothing is loaded from Instagram or Facebook.
 - **Hidden from search engines.** Each page has `<meta name="robots" content="noindex,nofollow">`, and the homepage does not link to them.
 - **Served as they are.** The files have no front matter, so GitHub Pages copies them without changing them.
 
@@ -124,8 +127,15 @@ Before the pages went live (pull request #2):
 
 After the merge, the three live pages were opened once more: photos load, a video plays, and the homepage has no link to them.
 
+When the social links were added (issue #6):
+
+- Each page was measured at ten widths from 390 to 1440 pixels: no horizontal scrolling, every navigation link stays on one line, and every icon has its intended size (20 pixels, 18 inside buttons). To make room for the icons, the navigation now moves to its own row below 1060 pixels instead of 900.
+- Each page still makes eight requests on load, all to its own address, and the console shows no errors.
+- The two social addresses answer with status 200. They were not opened in a browser.
+
 ## History
 
 - Issue [#1](https://github.com/svacidrain/svacidrain.github.io/issues/1) and pull request [#2](https://github.com/svacidrain/svacidrain.github.io/pull/2): the mockups were filled with photos, press and video. The first commit of that pull request holds the three concept files as they were received, with placeholders instead of photos.
 - Issue [#3](https://github.com/svacidrain/svacidrain.github.io/issues/3): Alex's choice and the open questions.
 - Issue [#4](https://github.com/svacidrain/svacidrain.github.io/issues/4): this documentation.
+- Issue [#6](https://github.com/svacidrain/svacidrain.github.io/issues/6): the Instagram and Facebook links.
