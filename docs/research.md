@@ -81,7 +81,7 @@ This is the fact sheet behind the homepage's timeline. It follows Practical Boat
 | Point | What the sources say | What the site uses |
 |---|---|---|
 | Length of the boat | 38 ft in the press. 39 ft on the site of 2022. Settled by Alex in December 2026: 38 ft. The old site was corrected in pull request #10, before it was replaced. | 38 ft |
-| Year he left Falmouth | 2019 on the site of 2022. The press says he left when he lost his job during the pandemic. Settled by Alex in December 2026: 2019. | No year. The timeline's "Departure" step still says his job went in the pandemic, which does not fit 2019. |
+| Year he left Falmouth | 2019 on the site of 2022. The press says he left when he lost his job during the pandemic. Settled by Alex in December 2026: 2019. | No year. The timeline's "Departure" step says his job went in the pandemic, which does not fit 2019. z was asked about it and said on 9 December 2026 that the timeline is fine as it is. |
 | Year the boat came ashore | 2025 in every report from that time. KPLC's report of April 2026 says 2024. | 2025 |
 | How he heard that she was found | A call from the Cameron Parish Sheriff's Office (Practical Boat Owner). A Facebook message from the same office, after an earlier call from the Coast Guard that she had been seen at sea (American Press, 10 May 2025). | "A call from Louisiana", "six weeks later" |
 | Name of the beach | Johnson Bayou (KPLC, American Press). One photo caption in Practical Boat Owner says Holly Beach. | Johnson Bayou |
@@ -89,13 +89,13 @@ This is the fact sheet behind the homepage's timeline. It follows Practical Boat
 | Day of the KPLC reports | KPLC shows the time of publication in the reader's time zone, so the day on the page can differ from the day in the address. | Month and year only |
 | When the brain haemorrhage began | "January 2024" follows Practical Boat Owner. The NZ Herald says he had to be rescued from his boat two days before the end of 2023. Both fit if it began in the last days of December and he reached intensive care about a week later. | Timeline: "January 2024". Blog article: "just over a year earlier", which holds for both. |
 | When the sailor on the Rio Dulce died | The NZ Herald's piece of 28 February 2025 says "late last month", and gives 8 February as the day he was found ill. The two do not fit. | No date |
-| Contact email | `eolacidrain@gmail.com` came with the concept files. `svacidrain@gmail.com` was on the site of 2022. `saveacidrain@gmail.com` is printed in the press for people who want to help. | The address from the concept files |
+| Contact email | `eolacidrain@gmail.com` came with the concept files. `svacidrain@gmail.com` was on the site of 2022. `saveacidrain@gmail.com` is printed in the press for people who want to help. Settled on 9 December 2026: `saveacidrain@gmail.com`. | `saveacidrain@gmail.com` |
 
-The boat's length and the year he left Falmouth are settled. The contact email is still a question for Alex, and so is the timeline's sentence about the pandemic. They are listed in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
+The boat's length, the year he left Falmouth and the contact email are settled. What is still open is listed in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
 
 ## Confirmed by Alex
 
-Answers from Alex, passed on by z on 9 December 2026. The questions that are still open are in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
+Answers passed on by z on 9 December 2026, in two rounds. The first seven rows are Alex's answers. The last four came with z's go-ahead for the launch. The one question that is still open, a link to support the rebuild, is in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
 
 | Point | Answer |
 |---|---|
@@ -106,6 +106,10 @@ Answers from Alex, passed on by z on 9 December 2026. The questions that are sti
 | The hospital photo and the cockpit photo with six crew | May be shown. The photo came from Alex himself. |
 | Where the boat is | Port Arthur, Texas, is correct |
 | Instagram `sv.acid.rain` and Facebook `kurt.fisher.547` | Both are the right accounts |
+| Contact email | `saveacidrain@gmail.com` |
+| Speaking: the format line and the Lake Area Sail and Power Squadron credit | Fine as they are |
+| The timeline's "Departure" step | Fine as it is |
+| Photos asked for in issue #3 | Four delivered: Acid Rain at the dock in Guatemala, the dinghy at the dock in Guatemala, Acid Rain in the boatyard in Texas, and Alex in that boatyard |
 
 ## Looked for and not found
 

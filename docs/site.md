@@ -20,12 +20,12 @@ In page order:
 1. **Header and navigation.** Home, My story, The book, Press, The rebuild, Speaking, two icons for Instagram and Facebook, and a button "Book Alex to speak".
 2. **Opening.** The headline beside a portrait of Alex on deck, two buttons (speaking, book) and a line "Follow the voyage" with links to Instagram and Facebook.
 3. **The Acid Rain story.** A short introduction and three chapters: The adventure, The fight for survival, The second chance. Each chapter has a photo. A pull quote from Alex closes the section; it comes from the American Press (May 2025).
-4. **The voyage so far.** A timeline of eleven steps from 1990 to 2026. The step "February 2025" links to the blog article.
+4. **The voyage so far.** A timeline of eleven steps from 1990 to 2026, three of them with a photo. The step "February 2025" links to the blog article. The last step shows Alex in the boatyard in Texas.
 5. **Talks & events.** What Alex speaks about, the format, one credit and an enquiry link by email.
 6. **The book.** Cover, title and subtitle, a short blurb, publisher, date, page count, links to the paperback and the Kindle edition, and the Amazon rating with the date it was checked.
 7. **Press.** Two television reports as videos, then a reading list of eight published pieces, newest first. The last entry, the NZ Herald, also links to the blog article. See [research.md](research.md) for the list.
-8. **The next chapter.** The rebuild of the boat, with two buttons to follow it on Instagram and Facebook.
-9. **Footer** with the contact email and the two social links.
+8. **The next chapter.** The rebuild of the boat, with a photo of her in the boatyard in Texas and two buttons to follow the work on Instagram and Facebook.
+9. **Footer** with the contact email, `saveacidrain@gmail.com`, and the two social links. The enquiry link in "Talks & events" writes to the same address.
 10. **"Cookie settings".** A small line below the footer. It is added by `js/analytics.js`, see [analytics.md](analytics.md).
 
 **Social links.** Instagram and Facebook are linked four times: in the header, in the opening, in the rebuild section and in the footer. The addresses are `https://www.instagram.com/sv.acid.rain/` and `https://www.facebook.com/kurt.fisher.547`. Alex confirmed both.
@@ -43,14 +43,17 @@ All photos come from the repo. Nothing is loaded from another site.
 | `new/Alex_after_buying_and_restoring_Acid_Rain.jpg` | 899×1599, 135 KB | Timeline |
 | `new/Sailing_with_friends.jpeg.jpg` | 4160×3120, 785 KB | Timeline |
 | `img/book-cover.jpg` | 1224×1796, 427 KB | Book |
-| `new/Acid_Rain_washed_up_on_the_beach_Alex_doing_yoga.jpg` | 1239×1600, 211 KB | Rebuild |
+| `new/alex_dirty_in_texas_boatyard.jpeg` | 1389×1810, 209 KB | Timeline |
+| `new/acid_rain_in_the_boatyard_in_texas.jpeg` | 1536×2048, 234 KB | Rebuild |
+| `new/Acid_Rain_in_Guatemala.jpeg` | 1536×2048, 363 KB | Blog article |
+| `new/dinghy_at_the_dock_in_Guatemala.jpeg` | 1504×2000, 486 KB | Blog article |
 
 Notes:
 
 - `img/book-cover.jpg` is the published cover of the book.
-- The beach photo is also the artwork of the book cover. The press block sits between the book and the rebuild section to keep the two apart.
-- Not used: `new/Sailing_with_friends.jpeg`, a different photo from `Sailing_with_friends.jpeg.jpg`, despite the name. It is published with the folder all the same.
-- The folder is called `new/` because it held Alex's new photos next to the old site's images. The file names are as delivered, including a spelling mistake in the hospital photo's name.
+- The last four photos in the table came on 9 December 2026, in answer to the requests in issue #3. Until then the rebuild section showed the beach photo, for want of a picture of the repair work.
+- Not used, but published with the folder all the same: `new/Sailing_with_friends.jpeg`, a different photo from `Sailing_with_friends.jpeg.jpg`, despite the name, and `new/Acid_Rain_washed_up_on_the_beach_Alex_doing_yoga.jpg`, the beach photo. The beach photo is also the artwork of the book cover, which the page shows.
+- The folder is called `new/` because it held Alex's new photos next to the old site's images. The file names are as delivered, including a spelling mistake in the hospital photo's name. One exception: `alex_dirty_in_texas_boatyard.jpeg` came with a space in its name, which was replaced by an underscore.
 - Crops are set per photo with `object-fit: cover` and an `object-position` chosen by eye, so that faces and the boat stay in the frame.
 - Every photo except the one in the opening loads only when the reader scrolls near it (`loading="lazy"`).
 
@@ -76,7 +79,7 @@ Notes:
 
 How it is made:
 
-- **Like the homepage:** one self-contained file without front matter, in the same look. The styles it needs are copied from `index.html`. It has no images and no JavaScript of its own; the only script it loads is the analytics script.
+- **Like the homepage:** one self-contained file without front matter, in the same look. The styles it needs are copied from `index.html`. It has no JavaScript of its own; the only script it loads is the analytics script.
 - **Its links start at the site root** (`/#press`), because the page sits two folders down. The menu, the brand and the footer are those of the homepage and lead back to it.
 - **No blog overview and no "Blog" entry in the menu.** One article does not need them.
 
@@ -85,7 +88,7 @@ What it says and leaves out:
 - About 470 words in the third person, written for this site. One short quote from Alex, with its source. A box at the end names the Herald's headline, the author and the date, and links to the original.
 - **Left to the Herald:** the sick man's court history, which takes up much of the original. The article is about the night and about Alex's part in it. This was decided with z on 9 December 2026.
 - **Also left out:** the graphic medical detail, the man's family, the name of the hotel, the price of the hospital, and the date of his death, which the source does not settle (see "Where the sources disagree" in [research.md](research.md)).
-- **No photo.** The repo has none of that night, and the Herald's photos are not ours to use. Issue #3 asks Alex for one.
+- **Two photos, side by side after the second paragraph:** Acid Rain at the dock in Guatemala, and the dinghy at the dock. They came on 9 December 2026, after issue #3 had asked for them. Neither shows the night itself, and the captions do not say so. The Herald's photos are not ours to use.
 
 The text of the Herald's report is not in this repo, which is public. The facts in the article were checked against it line by line; the list of claims is in the pull request of issue #9.
 
@@ -117,26 +120,28 @@ Left out on purpose:
 
 ## Known limits
 
-- **Live, but not yet confirmed by Alex.** Three things on the homepage are open questions in issue #3: the contact email (`eolacidrain@gmail.com` came with the concept files; the site of 2022 used `svacidrain@gmail.com`), the speaking details (the format line "Approx. 45 minutes · Q&A · Optional book signing" and the credit from the Lake Area Sail and Power Squadron), and the timeline's sentence that his job went in the pandemic, which does not fit the year 2019 that Alex confirmed.
-- **Copy that came with the concept files** was kept and not checked against a source: the headline, the introduction, the chapter lines, the talk format and the contact email. The timeline, the press summaries and the book details were written from the sources in [research.md](research.md). In December 2026 Alex found the timeline and the chapter texts good as they are; what he confirmed is listed in [research.md](research.md#confirmed-by-alex).
-- **Page weight.** The photos are the original files, not resized. The homepage loads about 3.6 MB once the reader has scrolled to the end; the three largest photos are between 0.8 and 1 MB each.
+- **The timeline's "Departure" step** says that his job went in the pandemic, while the year he left Falmouth is 2019. z was asked and said on 9 December 2026 that the timeline is fine as it is. The page gives no year for the departure, so the two do not meet on it.
+- **The man in the boatyard photo is not named,** neither in a caption nor in the image's description. The file name names only the boat.
+- **Copy that came with the concept files** was kept and not checked against a source: the headline, the introduction, the chapter lines and the talk format. The timeline, the press summaries and the book details were written from the sources in [research.md](research.md). In December 2026 the timeline, the chapter texts and the speaking details were found good as they are, and the contact email was replaced; what was confirmed is listed in [research.md](research.md#confirmed-by-alex).
+- **Page weight.** The photos are the original files, not resized. The homepage loads about 3.6 MB once the reader has scrolled to the end; the three largest photos are between 0.8 and 1 MB each. The article's two photos add up to about 0.85 MB. Issue [#16](https://github.com/svacidrain/svacidrain.github.io/issues/16) is about making them smaller.
 - **The Amazon rating is a snapshot** (5.0 from 12 ratings, checked on 5 December 2026).
-- **No "not found" page of its own.** A wrong address shows GitHub's standard page.
-- **No privacy page.** The consent bar explains itself in two sentences; there is no page to link from it.
+- **No "not found" page of its own.** A wrong address shows GitHub's standard page. Issue [#17](https://github.com/svacidrain/svacidrain.github.io/issues/17).
+- **No privacy page.** The consent bar explains itself in two sentences; there is no page to link from it. Issue [#18](https://github.com/svacidrain/svacidrain.github.io/issues/18).
 - **Tested in headless Chrome only.** No accessibility or performance review was done.
 
 ## How it was tested
 
 When the design became the site (issue #15), in headless Chrome 150, on a Jekyll build of the committed files:
 
-- The build publishes thirteen files and nothing else: the two pages, `js/analytics.js`, the book cover, the eight photos in `new/` and `CNAME`. The two pages and the script are byte for byte the files in the repo.
+- The build publishes seventeen files and nothing else: the two pages, `js/analytics.js`, the book cover, the twelve photos in `new/` and `CNAME`. The two pages and the script are byte for byte the files in the repo.
 - GitHub Pages adds one thing that a local build does not show: the stylesheet of its default theme, at `/assets/css/style.css`. The old site had it too, and no page uses it. `theme: null` in `_config.yml` is meant to switch it off. That line could not be tried before the merge, because only GitHub's own build has the theme.
-- Every link and file inside the site resolves, and every anchor exists: 29 on the homepage, 16 on the article.
+- Every link and file inside the site resolves, and every anchor exists: 30 on the homepage, 18 on the article.
 - No wording of the preview phase is left in either page.
 - Both pages were measured at seven widths from 390 to 1440 pixels, with the consent bar showing: no horizontal scrolling, nothing sticks out of the page, no image fails to load, and nothing is requested from another site.
 - Neither page writes to the browser console on a first visit. A control page that logs an error was caught by the same check.
 - The consent walk-through of [analytics.md](analytics.md) passed again on the homepage at 1280 and 390 pixels and on the article.
-- The top and the bottom of the homepage and the end of the article were looked at in screenshots.
+- The top and the bottom of the homepage, the end of its timeline, and the article's photos at 1280 and 390 pixels were looked at in screenshots.
+- The four photos and the new contact address came after the first round of these tests. Everything in this list was run again on the final state.
 
 The checks on the live site after the merge are recorded in the pull request of issue #15.
 
@@ -146,7 +151,7 @@ Earlier, while the design was a preview: every image loads at desktop width and 
 
 - **2022.** The first svacidrain.com: a one-page site built by Jekyll from a Bootstrap theme, which presented the boat as a place to stay. Later it got a section and a pop-up for Alex's book.
 - **December 2026, the concepts.** Three designs were built as unlisted preview pages, so that Alex could choose a style and react to the content: 01 Story, 02 Journal (white, terracotta accent, a photo rail on the left) and 03 Forty (dark teal, gold accent, a band of numbers). They shared most of their content. Alex chose Story.
-- **December 2026, the launch.** Story became `index.html`. The site of 2022 and the other two concepts were removed from the repo.
+- **December 2026, the launch.** Story became `index.html`. The site of 2022 and the other two concepts were removed from the repo, and with them the theme's licence file.
 
 Everything that was removed is in the git history. Commit [`59ee851`](https://github.com/svacidrain/svacidrain.github.io/tree/59ee851) holds the site of 2022 and all three concepts as they were published on 9 December 2026, for example `git show 59ee851:acid-rain-journal.html`.
 
