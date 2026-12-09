@@ -43,7 +43,7 @@ All photos come from the repo. Nothing is loaded from another site.
 | `new/Alex_after_buying_and_restoring_Acid_Rain.jpg` | 899×1599, 135 KB | Timeline |
 | `new/Sailing_with_friends.jpeg.jpg` | 4160×3120, 785 KB | Timeline |
 | `img/book-cover.jpg` | 1224×1796, 427 KB | Book |
-| `new/alex_dirty_in_texas_boatyard.jpeg` | 1389×1810, 209 KB | Timeline |
+| `new/alex_dirty_in_texas_boatyard.jpeg` | 1389×1810, 208 KB | Timeline |
 | `new/acid_rain_in_the_boatyard_in_texas.jpeg` | 1536×2048, 234 KB | Rebuild |
 | `new/Acid_Rain_in_Guatemala.jpeg` | 1536×2048, 363 KB | Blog article |
 | `new/dinghy_at_the_dock_in_Guatemala.jpeg` | 1504×2000, 486 KB | Blog article |
