@@ -2,7 +2,9 @@
 
 Three design concepts for a new svacidrain.com. They exist so that Alex can choose a style and react to the content. The current site presents the boat as a place to stay; the concepts present Alex as author, sailor and speaker.
 
-**Status (December 2026):** live as unlisted pages, waiting for Alex's choice. His answer and the open questions are tracked in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3). Building the chosen concept has not been planned yet.
+**Status (December 2026):** Alex chose **01 Story**. All three pages are still live as unlisted pages, and Journal and Forty stay online until the build of Story removes them. His answers and the questions that are still open are tracked in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3). Building Story as the live site has not been planned yet.
+
+Since the choice, only Story has been extended: it has a [blog article](#the-blog-article), with a timeline step and a press entry that link to it. Where this document says "every page" or "the three pages", that describes the state in which Alex compared them.
 
 The facts and sources behind the copy are in [research.md](research.md).
 
@@ -16,7 +18,7 @@ The facts and sources behind the copy are in [research.md](research.md).
 | Layout modelled on | HTML5 UP "Story" | Jekyll Themes "Journal" | HTML5 UP "Forty" |
 | Opening | Headline beside a portrait of Alex on deck | Photo rail with Alex at the mast and a quote; headline in the right column | Full-width photo of the boat at anchor, with a band of four numbers |
 | Headline | "I sailed away in search of freedom. Life had other plans." | "The sea. The struggle. The second chance." | "There is always another horizon." |
-| Its own block | A timeline, "The voyage so far": ten steps from 1990 to 2026 | The press as a dated logbook, "Cuttings & film" | The numbers band, a "Life aboard" block and an "As featured in" strip |
+| Its own block | A timeline, "The voyage so far": eleven steps from 1990 to 2026 (ten when Alex compared the concepts) | The press as a dated logbook, "Cuttings & film" | The numbers band, a "Life aboard" block and an "As featured in" strip |
 | Press | Two videos, then a reading list, newest first | Alex's own magazine piece on top, then six dated entries, oldest first, with the videos inside their entries | Two videos, then seven tiles, newest first |
 
 Each file says in its footer note that it is an independent HTML concept modelled on the layout of the named theme, and that it does not contain the theme's files. If the real build uses one of those themes itself, check its licence first.
@@ -31,14 +33,14 @@ The three pages share most of their content, so the choice is about presentation
 4. **The Acid Rain story.** A short introduction and three chapters: The adventure, The fight for survival, The second chance. Each chapter has a photo.
 5. **Talks & events.** What Alex speaks about, the format, one credit and an enquiry link by email.
 6. **The book.** Cover, title and subtitle, a short blurb, publisher, date, page count, links to the paperback and the Kindle edition, and the Amazon rating with the date it was checked.
-7. **Press.** Seven published pieces and two television reports as videos. See [research.md](research.md) for the list.
+7. **Press.** Seven published pieces and two television reports as videos. Story has an eighth piece since December 2026, the NZ Herald. See [research.md](research.md) for the list.
 8. **The next chapter.** The rebuild of the boat, with two buttons to follow it on Instagram and Facebook.
 9. **Footer** with the contact email and the two social links.
 10. **Preview note.** A fold-out line at the bottom that says what the page is and where its content comes from.
 
 What differs between the pages, apart from the look:
 
-- **Story** adds a pull quote and the ten-step timeline between the chapters and the speaking block.
+- **Story** adds a pull quote and the timeline between the chapters and the speaking block.
 - **Journal** adds a strip of two photos to the introduction, and features the Practical Boat Owner article above the logbook as "in Alex's own words". On wide screens it repeats the two social links at the foot of the photo rail, where they stay in view while the page scrolls.
 - **Forty** adds the numbers band (38 ft, 1990, 600 miles, 6 weeks), the block "Life aboard: Fifty euros a month" and the "As featured in" strip, and puts a portrait of Alex into the speaking block.
 
@@ -80,6 +82,34 @@ Notes:
 - **Hidden from search engines.** Each page has `<meta name="robots" content="noindex,nofollow">`, and the homepage does not link to them.
 - **Served as they are.** The files have no front matter, so GitHub Pages copies them without changing them.
 
+## The blog article
+
+"A night on the Rio Dulce" is the first blog article ([issue #9](https://github.com/svacidrain/svacidrain.github.io/issues/9)). It summarises a report in the NZ Herald of 28 February 2025: on 8 February 2025, four weeks before he sailed for Cuba, Alex went out at night in his dinghy to help a gravely ill sailor he had never met.
+
+| | |
+|---|---|
+| File | `blog/night-on-the-rio-dulce/index.html` |
+| Live page | [open](https://www.svacidrain.com/blog/night-on-the-rio-dulce/) |
+| Linked from | Story's timeline (step "February 2025") and Story's press list (entry "NZ Herald") |
+| Source | The Herald's report, see [research.md](research.md) |
+
+How it is made:
+
+- **Like the mockups:** one self-contained file without front matter, in Story's look. The styles it needs are copied from `acid-rain-story.html`. It has no images and no JavaScript, and it requests nothing from other sites.
+- **Not a Jekyll post.** Every file in `_posts/` becomes a tile on the current homepage, and the current layout would show it as a copy of the homepage. A blog with a layout of its own, written in Markdown, belongs to the build of Story.
+- **Its address is meant to stay** when Story goes live: `/blog/night-on-the-rio-dulce/`.
+- **Its links start at the site root** (`/acid-rain-story.html#press`), because the page sits two folders down. The menu, the brand and the footer are those of the Story page and lead back to it. There is no "Blog" entry in the menu and no overview page yet. One article does not need them.
+- **With the preview:** it carries `noindex,nofollow` and a preview note, and the homepage does not link to it.
+
+What it says and leaves out:
+
+- About 470 words in the third person, written for this site. One short quote from Alex, with its source. A box at the end names the Herald's headline, the author and the date, and links to the original.
+- **Left to the Herald:** the sick man's court history, which takes up much of the original. The article is about the night and about Alex's part in it. This was decided with z on 9 December 2026.
+- **Also left out:** the graphic medical detail, the man's family, the name of the hotel, the price of the hospital, and the date of his death, which the source does not settle (see "Where the sources disagree" in [research.md](research.md)).
+- **No photo.** The repo has none of that night, and the Herald's photos are not ours to use. Issue #3 asks Alex for one.
+
+The text of the Herald's report is not in this repo, which is public. The facts in the article were checked against it line by line; the list of claims is in the pull request of issue #9.
+
 ## Rules for other people's material
 
 These rules were applied to all three pages and should carry over to the real site:
@@ -93,7 +123,7 @@ Left out on purpose:
 
 - A donation link. Whether Alex wants one is an open question in issue #3.
 - A phone number that one television report printed.
-- An earlier rescue episode on the Rio Dulce that one magazine feature describes. The original report it refers to could not be found.
+- An earlier rescue episode on the Rio Dulce that one magazine feature describes. The original report was found later, see [The blog article](#the-blog-article). Story now tells the episode; Journal and Forty still leave it out.
 - "Upcoming talks". No dates are known.
 
 ## Decisions
@@ -113,7 +143,7 @@ These are fine for a mockup and should be fixed in the real build:
 - **The Amazon rating is a snapshot** (5.0 from 12 ratings, checked on 5 December 2026).
 - **Tested in Chrome only**, at desktop width and at 390 pixels. No accessibility or performance review was done.
 
-Parts that exist only for the preview and must not move into the real site: the concept switcher, the preview note and the `noindex` tag.
+Parts that exist only for the preview and must not move into the real site: the concept switcher, the preview note and the `noindex` tag. The blog article has a preview note and a `noindex` tag of its own.
 
 ## How they were tested
 
@@ -127,6 +157,13 @@ Before the pages went live (pull request #2):
 
 After the merge, the three live pages were opened once more: photos load, a video plays, and the homepage has no link to them.
 
+When the blog article was added (issue #9), in headless Chrome 150:
+
+- The article and the Story page were measured at seven widths from 390 to 1440 pixels: no horizontal scrolling, nothing sticks out of the page, and no menu link breaks onto two lines.
+- The article makes no request besides its own address. The Story page still makes eight, all to its own address. Neither page writes anything to the console.
+- All 27 links inside the site on the two pages answer, and every anchor they point to exists. The Herald's address was opened and shows the article.
+- A Jekyll build copies the article unchanged, and the built homepage still has six "experiences" tiles.
+
 When the social links were added (issue #6):
 
 - Each page was measured at ten widths from 390 to 1440 pixels: no horizontal scrolling, every navigation link stays on one line, and every icon has its intended size (20 pixels, 18 inside buttons). To make room for the icons, the navigation now moves to its own row below 1060 pixels instead of 900.
@@ -139,3 +176,4 @@ When the social links were added (issue #6):
 - Issue [#3](https://github.com/svacidrain/svacidrain.github.io/issues/3): Alex's choice and the open questions.
 - Issue [#4](https://github.com/svacidrain/svacidrain.github.io/issues/4): this documentation.
 - Issue [#6](https://github.com/svacidrain/svacidrain.github.io/issues/6): the Instagram and Facebook links.
+- Issue [#9](https://github.com/svacidrain/svacidrain.github.io/issues/9): the blog article, after Alex chose Story.

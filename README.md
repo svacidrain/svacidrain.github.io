@@ -10,7 +10,7 @@ The site is built with [Jekyll](https://jekyllrb.com) and published by GitHub Pa
 
 The live homepage is the one-page site started in 2022, plus a section and a pop-up for Alex's book, *The Edge of Life: A Risk Worth Taking*.
 
-A redesign is being prepared. It presents Alex as author, sailor and speaker. Three concept mockups are live as unlisted pages, and Alex is choosing between them:
+A redesign is being prepared. It presents Alex as author, sailor and speaker. Three concept mockups are live as unlisted pages. In December 2026 Alex chose **01 Story**:
 
 | Concept | Live page | File |
 |---|---|---|
@@ -18,13 +18,15 @@ A redesign is being prepared. It presents Alex as author, sailor and speaker. Th
 | 02 Journal | [acid-rain-journal.html](https://www.svacidrain.com/acid-rain-journal.html) | `acid-rain-journal.html` |
 | 03 Forty | [acid-rain-forty.html](https://www.svacidrain.com/acid-rain-forty.html) | `acid-rain-forty.html` |
 
+A first blog article in Story's look is live as an unlisted page too: [A night on the Rio Dulce](https://www.svacidrain.com/blog/night-on-the-rio-dulce/), in `blog/night-on-the-rio-dulce/index.html`. The Story page links to it.
+
 Read more:
 
-- [docs/concept-mockups.md](docs/concept-mockups.md): what the three mockups contain and how they are made.
+- [docs/concept-mockups.md](docs/concept-mockups.md): what the three mockups and the blog article contain and how they are made.
 - [docs/research.md](docs/research.md): the press coverage, the videos, the book details and the facts behind the copy.
-- [Issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3): Alex's choice and the questions that are still open.
+- [Issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3): Alex's answers so far and the questions that are still open.
 
-Building the chosen concept is the next step. It has not been planned yet.
+Building Story as the live site is the next step. It has not been planned yet. Journal and Forty stay online until that build removes them.
 
 ## What is in the repo
 
@@ -33,11 +35,12 @@ Building the chosen concept is the next step. It has not been planned yet.
 | `_config.yml` | Site settings, the crew texts and the social links. Also lists what is kept out of the published site. |
 | `_layouts/default.html` | The homepage. It only lists the sections in order. |
 | `_includes/` | One file per section of the homepage, plus the book pop-up. `contact.html` and `clients.html` are not used by the layout. |
-| `_posts/` | The six "experiences" tiles and their pop-ups. |
+| `_posts/` | The six "experiences" tiles and their pop-ups. Not a blog: every file here becomes a tile on the homepage. |
 | `_data/template.yml` | Colours and fonts of the current site. |
 | `css/`, `js/`, `img/` | Styles, scripts and images of the current site. |
 | `new/` | Alex's photos for the redesign, added in December 2026. |
 | `acid-rain-*.html` | The three concept mockups. Each is one self-contained file. |
+| `blog/` | Blog articles in Story's look, one folder per article. Each is one self-contained file, like the mockups. |
 | `docs/` | Documentation. Not published. |
 | `CNAME` | The custom domain, www.svacidrain.com. |
 
@@ -49,7 +52,7 @@ The mockups are plain HTML and need no build. From the repo root:
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:4173/acid-rain-story.html>. Use a local server like this one. Opened straight from disk, the embedded videos may refuse to play.
+Then open <http://127.0.0.1:4173/acid-rain-story.html>, or <http://127.0.0.1:4173/blog/night-on-the-rio-dulce/> for the blog article. Use a local server like this one. Opened straight from disk, the embedded videos may refuse to play, and the article's links, which start at the site root, lead nowhere.
 
 The homepage needs the `jekyll` gem:
 
@@ -62,10 +65,10 @@ Then open <http://127.0.0.1:4000>. The repo has no Gemfile. GitHub Pages builds 
 ## How publishing works
 
 - GitHub Pages rebuilds the site from `main` on every push. There is no staging site.
-- An `.html` file without front matter is copied as it is. That is how the mockups are served.
+- An `.html` file without front matter is copied as it is. That is how the mockups and the blog article are served.
 - A folder that Jekyll has no special use for, such as `new/`, is published as it is. Every file in it is public.
 - GitHub Pages publishes Markdown files as pages, even when they have no front matter. `README.md` and `docs/` are therefore listed under `exclude` in `_config.yml`. Put new documentation inside `docs/`, or add it to that list.
-- The mockups carry `noindex,nofollow` and the homepage does not link to them. Anyone who has the address can still open them.
+- The mockups and the blog article carry `noindex,nofollow` and the homepage does not link to them. Anyone who has the address can still open them.
 
 ## How the redesign work is done
 
