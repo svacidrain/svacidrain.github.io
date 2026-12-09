@@ -8,8 +8,8 @@
  * The tag is the Tag Manager container that Google issued for the
  * Analytics property. It reports to the measurement ID G-ERQ0HGP926.
  *
- * Loaded by the homepage (_includes/js.html), the Story page and the
- * blog articles. See docs/analytics.md.
+ * Loaded by the homepage and the blog articles, with one line before
+ * </body>. See docs/analytics.md.
  */
 (function () {
   'use strict';
@@ -122,9 +122,8 @@
 
   /* ---------- the banner ---------- */
 
-  // z-index: above the book pop-up of the 2022 homepage (10000), so the banner can always be answered.
   var CSS =
-    '.ar-consent{position:fixed;left:0;right:0;bottom:0;z-index:10010;box-sizing:border-box;display:flex;flex-wrap:wrap;' +
+    '.ar-consent{position:fixed;left:0;right:0;bottom:0;z-index:1000;box-sizing:border-box;display:flex;flex-wrap:wrap;' +
       'align-items:center;justify-content:space-between;gap:14px 28px;padding:18px 5%;background:#1d2b2c;color:#f3f1ea;' +
       'font:15px/1.5 Arial,Helvetica,sans-serif;text-align:left;box-shadow:0 -6px 24px rgba(0,0,0,.18)}' +
     '.ar-consent *{box-sizing:border-box}' +

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>A night on the Rio Dulce | Alex Carter</title>
+<link rel="canonical" href="https://www.svacidrain.com/blog/night-on-the-rio-dulce/">
 <meta name="description" content="In February 2025 Alex Carter went out in his dinghy at night to help a gravely ill sailor on the Rio Dulce in Guatemala. A summary of the NZ Herald’s report.">
 <style>
-/* ---------- shared base (copied from acid-rain-story.html, only what this page uses) ---------- */
+/* ---------- base (copied from the homepage, only what this page uses) ---------- */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.65 Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -22,12 +22,6 @@ nav a:hover{text-decoration:underline}
 .eyebrow{display:block;font-size:11px;letter-spacing:2.5px;font-weight:700;margin-bottom:16px;text-transform:uppercase}
 h1,h2,p{margin:0}
 footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:35px 5%;font-size:13px;border-top:1px solid var(--line)}
-
-/* preview note: a tool around the design, not part of it */
-.previewnote{background:#e8e8e5;color:#333;font:13px/1.6 Arial,sans-serif;padding:20px 5%}
-.previewnote summary{cursor:pointer;font-weight:bold}
-.previewnote p{max-width:100ch;margin:8px 0}
-.previewnote a{text-decoration:underline}
 
 /* social links: the icons are drawn in the page; nothing is loaded from either site */
 .ico{width:20px;height:20px;flex:none;display:block}
@@ -49,7 +43,7 @@ footer .social{font-weight:700}
   .eyebrow{margin-bottom:12px}
 }
 
-/* ---------- concept 01: Story ---------- */
+/* ---------- the look: colours and type, as on the homepage ---------- */
 :root{--bg:#f6f3eb;--ink:#203b3d;--accent:#284b49;--button:white;--line:#d5d9cf;--panel:#e4e9e1;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 h1,h2{font-family:var(--serif);font-weight:500}
 
@@ -62,6 +56,12 @@ h1,h2{font-family:var(--serif);font-weight:500}
 .body p{font-size:18px;line-height:1.72;max-width:36em}
 .body p+p{margin-top:20px}
 .body a,.source p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* two portrait photos side by side */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:48px 0}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--panel)}
+.photos figcaption{font-size:12.5px;font-style:italic;line-height:1.5;margin-top:8px;opacity:.85}
 
 .pull{margin:56px 0;padding:0;text-align:center}
 .pull blockquote{margin:0 auto;max-width:17em;font:italic clamp(27px,3.4vw,40px)/1.22 var(--serif);letter-spacing:-.02em}
@@ -80,6 +80,7 @@ h1,h2{font-family:var(--serif);font-weight:500}
   .article h1{font-size:44px}
   .body{margin-top:34px}
   .body p{font-size:17px}
+  .photos{gap:12px;margin:38px 0}
   .pull{margin:44px 0}
   .source{padding:28px 24px 30px;margin-top:50px}
 }
@@ -93,20 +94,20 @@ h1,h2{font-family:var(--serif);font-weight:500}
 </svg>
 
 <header>
-  <a class="brand" href="/acid-rain-story.html">ALEX CARTER<span>SV ACID RAIN</span></a>
+  <a class="brand" href="/">ALEX CARTER<span>SV ACID RAIN</span></a>
   <nav aria-label="Main navigation">
-    <a href="/acid-rain-story.html">Home</a>
-    <a href="/acid-rain-story.html#story">My story</a>
-    <a href="/acid-rain-story.html#book">The book</a>
-    <a href="/acid-rain-story.html#press">Press</a>
-    <a href="/acid-rain-story.html#rebuild">The rebuild</a>
-    <a href="/acid-rain-story.html#speaking">Speaking</a>
+    <a href="/">Home</a>
+    <a href="/#story">My story</a>
+    <a href="/#book">The book</a>
+    <a href="/#press">Press</a>
+    <a href="/#rebuild">The rebuild</a>
+    <a href="/#speaking">Speaking</a>
     <span class="social">
       <a href="https://www.instagram.com/sv.acid.rain/" target="_blank" rel="noopener" aria-label="SV Acid Rain on Instagram" title="Instagram"><svg class="ico" aria-hidden="true"><use href="#ico-instagram"/></svg></a>
       <a href="https://www.facebook.com/kurt.fisher.547" target="_blank" rel="noopener" aria-label="SV Acid Rain on Facebook" title="Facebook"><svg class="ico" aria-hidden="true"><use href="#ico-facebook"/></svg></a>
     </span>
   </nav>
-  <a class="btn topcta" href="/acid-rain-story.html#speaking">Book Alex to speak</a>
+  <a class="btn topcta" href="/#speaking">Book Alex to speak</a>
 </header>
 
 <main>
@@ -125,7 +126,20 @@ h1,h2{font-family:var(--serif);font-weight:500}
       <p>On 8 February 2025, the woman who cleaned a catamaran anchored in the Rio Dulce found its owner on board, gravely ill. The alarm went round a private Facebook group for the river’s boaters. The sick man was Peter Beckett, 68, an expatriate New Zealander and former Napier city councillor who had spent the past few years living on his boat in Central America. Alex had never met him.</p>
 
       <p>Alex was nearby. Just over a year earlier he had been the one taken off his boat in these waters, with a brain haemorrhage that was followed by strokes and a flight to hospital in Britain. He knew what it is to be in pain on a boat, and he went at once. He was not sure he was the right man for it: his dinghy has a two-horsepower outboard.</p>
+    </div>
 
+    <div class="photos">
+      <figure>
+        <img src="/new/Acid_Rain_in_Guatemala.jpeg" alt="A white ketch moored at a wooden dock on calm water, with other masts and wooded banks behind her" width="1536" height="2048" loading="lazy">
+        <figcaption>Acid Rain at the dock in Guatemala.</figcaption>
+      </figure>
+      <figure>
+        <img src="/new/dinghy_at_the_dock_in_Guatemala.jpeg" alt="A small inflatable dinghy with an outboard motor, tied to a dock and loaded with shopping and a gas bottle" width="1504" height="2000" loading="lazy">
+        <figcaption>The dinghy and its small outboard, at the dock.</figcaption>
+      </figure>
+    </div>
+
+    <div class="body">
       <p>The river was pitch black. All he had to go on was that the catamaran lay near one of the hotels, and her lights were off. It took him a long time to find her.</p>
 
       <p>On board, a doctor was giving Beckett something for the pain. Alex, one of the first to arrive, stayed at his side, talked to him and told him he would be all right. Then four Bomberos came: volunteer firefighters whose work here runs from fighting fires to medical care. They wanted him off the boat quickly, but they doubted that their small launch could safely carry a man of his size. It might tip, and a bigger one could not come before morning.</p>
@@ -144,7 +158,7 @@ h1,h2{font-family:var(--serif);font-weight:500}
     </figure>
 
     <div class="body">
-      <p>Four weeks later, on 8 March 2025, Alex set sail for Cuba. What happened then is part of <a href="/acid-rain-story.html#voyage">the voyage so far</a>.</p>
+      <p>Four weeks later, on 8 March 2025, Alex set sail for Cuba. What happened then is part of <a href="/#voyage">the voyage so far</a>.</p>
     </div>
 
     <aside class="source" aria-labelledby="source-title">
@@ -156,8 +170,8 @@ h1,h2{font-family:var(--serif);font-weight:500}
     </aside>
 
     <p class="onward">
-      <a href="/acid-rain-story.html#voyage">← The voyage so far</a>
-      <a href="/acid-rain-story.html#press">More from the press</a>
+      <a href="/#voyage">← The voyage so far</a>
+      <a href="/#press">More from the press</a>
     </p>
 
   </article>
@@ -165,19 +179,13 @@ h1,h2{font-family:var(--serif);font-weight:500}
 
 <footer>
   <div><strong>Alex Carter</strong><br>Author · Sailor · Speaker</div>
-  <a href="mailto:eolacidrain@gmail.com">eolacidrain@gmail.com</a>
+  <a href="mailto:saveacidrain@gmail.com">saveacidrain@gmail.com</a>
   <div class="social">
     <span>SV Acid Rain</span>
     <a href="https://www.instagram.com/sv.acid.rain/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ico-instagram"/></svg>@sv.acid.rain</a>
     <a href="https://www.facebook.com/kurt.fisher.547" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ico-facebook"/></svg>Facebook</a>
   </div>
 </footer>
-
-<details class="previewnote">
-  <summary>About this preview and its source</summary>
-  <p>A blog article in the look of concept 01, Story. Like the <a href="/acid-rain-story.html">Story preview</a>, this page is not linked from the live site and is hidden from search engines.</p>
-  <p>The text is a summary written for this site from Neil Reid’s report in the NZ Herald of 28 February 2025, with one short quote. It uses no photographs from the Herald.</p>
-</details>
 
 <!-- Google Analytics behind a consent banner. Nothing is loaded from Google before "Accept". -->
 <script src="/js/analytics.js" defer></script>

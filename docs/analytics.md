@@ -2,7 +2,7 @@
 
 svacidrain.com counts its visitors with Google Analytics, behind a consent banner. This page says what is measured, how consent works, and what still has to be set in Analytics itself.
 
-**Status (December 2026):** added in [issue #13](https://github.com/svacidrain/svacidrain.github.io/issues/13). The site had no analytics before.
+**Status (December 2026):** added in [issue #13](https://github.com/svacidrain/svacidrain.github.io/issues/13). The site had no analytics before. The pages it runs on are described in [site.md](site.md).
 
 ## The tag
 
@@ -29,15 +29,9 @@ Visitors who decline, or who never answer the bar, are not counted. The numbers 
 
 ## Which pages
 
-| Page | How the script is loaded |
-|---|---|
-| The homepage of 2022, and the six stray post pages that copy it | `_includes/js.html` |
-| The Story page | one line before `</body>` in `acid-rain-story.html` |
-| The blog article | one line before `</body>` in `blog/night-on-the-rio-dulce/index.html` |
+Both pages of the site load the script, with one line before `</body>`: the homepage, `index.html`, and the blog article, `blog/night-on-the-rio-dulce/index.html`.
 
-Journal and Forty have no analytics. Alex chose Story, and the build of Story will remove them.
-
-A new page gets analytics with one line before `</body>`:
+A new page gets analytics with the same line:
 
 ```html
 <script src="/js/analytics.js" defer></script>
@@ -71,23 +65,22 @@ These are settings in the Analytics account, not in this repo:
 
 ## Testing
 
-The script can be tried on a local build of the site (see the README for the build). Open a page, accept, and watch the network tab of the browser: `gtm.js` loads from `www.googletagmanager.com`, and requests to `…google-analytics.com/g/collect` carry `tid=G-ERQ0HGP926` and the name of each event in `en=`. To see the bar again, press "Cookie settings" or remove the entry `acidrain.analytics` from the page's local storage.
+The script can be tried on a local copy of the site (see the README). Open a page, accept, and watch the network tab of the browser: `gtm.js` loads from `www.googletagmanager.com`, and requests to `…google-analytics.com/g/collect` carry `tid=G-ERQ0HGP926` and the name of each event in `en=`. To see the bar again, press "Cookie settings" or remove the entry `acidrain.analytics` from the page's local storage.
 
 Local visits that are accepted are sent to the real property, with `127.0.0.1` as the host name. The test for issue #13 kept them out: it ran in a browser in which Google's collection hosts were mapped to a closed port. The tag loaded, and the browser's network log shows that each of the 33 requests it tried to send to those hosts ended in "connection refused".
 
-What that test showed, on the homepage, the Story page and the blog article, at 1280 and 390 pixels:
+What that test showed, at 1280 and 390 pixels. It was first run on the homepage of 2022, on the design that is now the homepage, and on the blog article. When the design became the site (issue #15), it was run again on the homepage and the article, with the same result:
 
 - First visit: the bar shows, no cookie is set, and nothing is requested from Google.
 - Decline: the bar closes and stays away on the next page. Still nothing from Google.
 - "Cookie settings", then Accept: the container loads, the cookies `_ga` and `_ga_ERQ0HGP926` are set, and a `page_view` goes to `G-ERQ0HGP926`.
-- The clicks hand their events to the tag: all six on Story, three on the homepage and three on the article, which are the clicks that exist there. `page_view`, `speaking_enquiry`, `email_click` and `social_click` were also seen by name in the requests the browser tried to send. `book_click` and `video_play` left the page in requests that bundle several events, whose content the browser's log does not show.
+- The clicks hand their events to the tag: all six on the homepage and three on the article, which are the clicks that exist there. `page_view`, `speaking_enquiry`, `email_click` and `social_click` were also seen by name in the requests the browser tried to send. `book_click` and `video_play` left the page in requests that bundle several events, whose content the browser's log does not show.
 - On the next page after accepting, no bar shows and the container loads at once.
 - Withdrawing: the cookies are gone, and the next page requests nothing from Google.
 - No horizontal scrolling with the bar showing.
 
 ## Known limits
 
-- **No privacy page.** The bar explains itself in two sentences. The site has no privacy or cookie policy to link to; the homepage of 2022 has a "Privacy Policy" link in its footer that leads nowhere.
-- **The homepage of 2022 loads Google Fonts** on every visit, before any choice. That is part of the old theme, not of analytics, and goes away with it.
-- **On the homepage of 2022 the book pop-up opens over the page.** The bar sits above it and can be answered first.
+- **No privacy page.** The bar explains itself in two sentences. The site has no privacy or cookie policy to link to.
+- **The bar covers the foot of the page** until it is answered: on a first visit the last lines of the footer sit behind it.
 - **Tested in headless Chrome only.**
