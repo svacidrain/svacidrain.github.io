@@ -75,8 +75,8 @@ Notes:
 
 ## How the pages are made
 
-- **One file per concept.** CSS and a few lines of JavaScript are inside the HTML file. There is no build step and no shared stylesheet, so a concept can be opened, sent or deleted on its own.
-- **No requests to other sites on load.** No web fonts, no analytics, no external scripts. Headings use fonts that are already on the reader's device.
+- **One file per concept.** CSS and a few lines of JavaScript are inside the HTML file. There is no build step and no shared stylesheet, so a concept can be opened, sent or deleted on its own. One exception since December 2026: Story and the blog article load the site's analytics script, `js/analytics.js`.
+- **No requests to other sites on load.** No web fonts and no external scripts. Headings use fonts that are already on the reader's device. Story and the blog article load Google Analytics, but only after the reader has accepted it in the consent bar; see [analytics.md](analytics.md). Journal and Forty have no analytics.
 - **Videos load on click.** Each video is first shown as a panel with the title and a play button. Only when the reader presses play does the page load the player, from `youtube-nocookie.com`. Until then, nothing is requested from YouTube. Each video block also links to the report on KPLC and to the video on YouTube.
 - **Social links are plain links.** The two icons are drawn inside the page as inline SVG. No feed is embedded, and nothing is loaded from Instagram or Facebook.
 - **Hidden from search engines.** Each page has `<meta name="robots" content="noindex,nofollow">`, and the homepage does not link to them.
@@ -95,7 +95,7 @@ Notes:
 
 How it is made:
 
-- **Like the mockups:** one self-contained file without front matter, in Story's look. The styles it needs are copied from `acid-rain-story.html`. It has no images and no JavaScript, and it requests nothing from other sites.
+- **Like the mockups:** one self-contained file without front matter, in Story's look. The styles it needs are copied from `acid-rain-story.html`. It has no images and no JavaScript of its own. The only script it loads is the site's analytics script, which requests nothing from other sites unless the reader accepts.
 - **Not a Jekyll post.** Every file in `_posts/` becomes a tile on the current homepage, and the current layout would show it as a copy of the homepage. A blog with a layout of its own, written in Markdown, belongs to the build of Story.
 - **Its address is meant to stay** when Story goes live: `/blog/night-on-the-rio-dulce/`.
 - **Its links start at the site root** (`/acid-rain-story.html#press`), because the page sits two folders down. The menu, the brand and the footer are those of the Story page and lead back to it. There is no "Blog" entry in the menu and no overview page yet. One article does not need them.
@@ -177,3 +177,4 @@ When the social links were added (issue #6):
 - Issue [#4](https://github.com/svacidrain/svacidrain.github.io/issues/4): this documentation.
 - Issue [#6](https://github.com/svacidrain/svacidrain.github.io/issues/6): the Instagram and Facebook links.
 - Issue [#9](https://github.com/svacidrain/svacidrain.github.io/issues/9): the blog article, after Alex chose Story.
+- Issue [#13](https://github.com/svacidrain/svacidrain.github.io/issues/13): Google Analytics behind a consent bar, on Story and the blog article. Documented in [analytics.md](analytics.md).
