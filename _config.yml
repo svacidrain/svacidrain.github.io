@@ -5,6 +5,10 @@
 # has no front matter as it is, so the pages are published unchanged. This
 # file only tells it what to leave out of the website.
 
+# GitHub Pages gives every site its default theme and publishes that theme's
+# stylesheet at /assets/css/style.css, used or not. No page here uses a theme.
+theme: null
+
 exclude:
   - README.md   # repo documentation; Pages would turn every Markdown file into a page
   - docs

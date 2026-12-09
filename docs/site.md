@@ -130,6 +130,7 @@ Left out on purpose:
 When the design became the site (issue #15), in headless Chrome 150, on a Jekyll build of the committed files:
 
 - The build publishes thirteen files and nothing else: the two pages, `js/analytics.js`, the book cover, the eight photos in `new/` and `CNAME`. The two pages and the script are byte for byte the files in the repo.
+- GitHub Pages adds one thing that a local build does not show: the stylesheet of its default theme, at `/assets/css/style.css`. The old site had it too, and no page uses it. `theme: null` in `_config.yml` is meant to switch it off. That line could not be tried before the merge, because only GitHub's own build has the theme.
 - Every link and file inside the site resolves, and every anchor exists: 29 on the homepage, 16 on the article.
 - No wording of the preview phase is left in either page.
 - Both pages were measured at seven widths from 390 to 1440 pixels, with the consent bar showing: no horizontal scrolling, nothing sticks out of the page, no image fails to load, and nothing is requested from another site.
