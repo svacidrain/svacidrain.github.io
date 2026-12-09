@@ -1,12 +1,12 @@
 # Research: sources and facts
 
-What is publicly known about Alex Carter and Acid Rain, collected in early December 2026 for the [concept mockups](concept-mockups.md). It is meant as the source for the copy of the real site.
+What is publicly known about Alex Carter and Acid Rain, collected in early December 2026 for the redesign of the site (see [site.md](site.md)). It is the source for the site's copy.
 
-Everything here comes from the published pieces listed below, from the Amazon listing of the book, or from the current site.
+Everything here comes from the published pieces listed below, from the Amazon listing of the book, or from the site of 2022, which this design replaced.
 
 ## Press
 
-Eight pieces, all read in full. The first seven were collected for the mockups, and their links answered when they were checked on 5 December 2026. The NZ Herald piece was added on 9 December 2026, and its link answered that day.
+Eight pieces, all read in full. The first seven were collected for the three design concepts, and their links answered when they were checked on 5 December 2026. The NZ Herald piece was added on 9 December 2026, and its link answered that day.
 
 | Date | Outlet | Piece | What it covers |
 |---|---|---|---|
@@ -21,13 +21,13 @@ Eight pieces, all read in full. The first seven were collected for the mockups, 
 
 The Practical Boat Owner piece matters most. It is the only one written by Alex himself, and it is the most recent.
 
-The NZ Herald piece is the only one from before the last voyage. The site has its own summary of it, the blog article "A night on the Rio Dulce" (see [concept-mockups.md](concept-mockups.md#the-blog-article)). An archived copy of the Herald's page is at <https://web.archive.org/web/20250623133052/https://www.nzherald.co.nz/nz/peter-beckett-mercy-dash-how-english-yachtie-tried-to-save-ex-napier-councillor-in-guatemala/HUOABIEZU5HU7CAGIOSNPEI5ME/>.
+The NZ Herald piece is the only one from before the last voyage. The site has its own summary of it, the blog article "A night on the Rio Dulce" (see [site.md](site.md#the-blog-article)). An archived copy of the Herald's page is at <https://web.archive.org/web/20250623133052/https://www.nzherald.co.nz/nz/peter-beckett-mercy-dash-how-english-yachtie-tried-to-save-ex-napier-councillor-in-guatemala/HUOABIEZU5HU7CAGIOSNPEI5ME/>.
 
 The three KPLC addresses (the video page of 6 May 2025, the report of 23 May 2025 and the report of April 2026) were supplied for this work and are meant to appear on the site.
 
 ## Video
 
-Two KPLC reports are on YouTube and can be embedded. Both were played inside the mockups.
+Two KPLC reports are on YouTube and can be embedded. Both were played inside the page.
 
 | Report | YouTube ID | Link |
 |---|---|---|
@@ -41,7 +41,7 @@ Two KPLC reports are on YouTube and can be embedded. Both were played inside the
 | Instagram | <https://www.instagram.com/sv.acid.rain/> |
 | Facebook | <https://www.facebook.com/kurt.fisher.547> |
 
-Both are the addresses that the current site links to in its footer (`social` in `_config.yml`). The mockups link to them in the header, the opening, the rebuild section and the footer.
+Both are the addresses that the site of 2022 linked to in its footer. The homepage links to them in the header, the opening, the rebuild section and the footer.
 
 ## The book
 
@@ -58,11 +58,11 @@ Both are the addresses that the current site links to in its footer (`social` in
 | Amazon rating | 5.0 from 12 ratings, checked on 5 December 2026 |
 | Cover | `img/book-cover.jpg` in this repo is the published cover |
 
-The book tells the story of the voyage up to the rescue. In his Practical Boat Owner article, Alex says he hopes it will help to pay for getting the boat back. The current site has a longer blurb in `_includes/book_section.html`.
+The book tells the story of the voyage up to the rescue. In his Practical Boat Owner article, Alex says he hopes it will help to pay for getting the boat back. The site of 2022 had a longer blurb, in `_includes/book_section.html`. That file is in the git history, see [site.md](site.md#history).
 
 ## The story in eleven steps
 
-This is the fact sheet behind the timeline and the numbers in the mockups. It follows Practical Boat Owner and the American Press profile of 10 May 2025, unless another source is named. Step 7 was added in December 2026, when the NZ Herald piece was found.
+This is the fact sheet behind the homepage's timeline. It follows Practical Boat Owner and the American Press profile of 10 May 2025, unless another source is named. Step 7 was added in December 2026, when the NZ Herald piece was found.
 
 1. **The boat.** Acid Rain is a 38 ft steel ketch of eleven tons, built in South Africa. She sailed the 1990 Cape to Rio race with a deaf skipper and blind crew. Her name was chosen to raise awareness of acid rain.
 2. **Cornwall.** Alex, then working as a baker, found her abandoned in a boatyard in Torpoint. After six months of work, with a welder and with his brother on the engine, he sailed her to Falmouth, his home town, and worked on her for more than a year.
@@ -78,10 +78,10 @@ This is the fact sheet behind the timeline and the numbers in the mockups. It fo
 
 ## Where the sources disagree
 
-| Point | What the sources say | What the mockups use |
+| Point | What the sources say | What the site uses |
 |---|---|---|
-| Length of the boat | 38 ft in the press. 39 ft on the current site (`_includes/about_us.html`). Settled by Alex in December 2026: 38 ft. The current site is corrected in pull request #10. | 38 ft |
-| Year he left Falmouth | 2019 on the current site (`_config.yml`). The press says he left when he lost his job during the pandemic. Settled by Alex in December 2026: 2019. | No year. The timeline's "Departure" step still says his job went in the pandemic, which does not fit 2019. |
+| Length of the boat | 38 ft in the press. 39 ft on the site of 2022. Settled by Alex in December 2026: 38 ft. The old site was corrected in pull request #10, before it was replaced. | 38 ft |
+| Year he left Falmouth | 2019 on the site of 2022. The press says he left when he lost his job during the pandemic. Settled by Alex in December 2026: 2019. | No year. The timeline's "Departure" step still says his job went in the pandemic, which does not fit 2019. |
 | Year the boat came ashore | 2025 in every report from that time. KPLC's report of April 2026 says 2024. | 2025 |
 | How he heard that she was found | A call from the Cameron Parish Sheriff's Office (Practical Boat Owner). A Facebook message from the same office, after an earlier call from the Coast Guard that she had been seen at sea (American Press, 10 May 2025). | "A call from Louisiana", "six weeks later" |
 | Name of the beach | Johnson Bayou (KPLC, American Press). One photo caption in Practical Boat Owner says Holly Beach. | Johnson Bayou |
@@ -89,7 +89,7 @@ This is the fact sheet behind the timeline and the numbers in the mockups. It fo
 | Day of the KPLC reports | KPLC shows the time of publication in the reader's time zone, so the day on the page can differ from the day in the address. | Month and year only |
 | When the brain haemorrhage began | "January 2024" follows Practical Boat Owner. The NZ Herald says he had to be rescued from his boat two days before the end of 2023. Both fit if it began in the last days of December and he reached intensive care about a week later. | Timeline: "January 2024". Blog article: "just over a year earlier", which holds for both. |
 | When the sailor on the Rio Dulce died | The NZ Herald's piece of 28 February 2025 says "late last month", and gives 8 February as the day he was found ill. The two do not fit. | No date |
-| Contact email | `eolacidrain@gmail.com` came with the concept files. `svacidrain@gmail.com` is on the current site. `saveacidrain@gmail.com` is printed in the press for people who want to help. | The address from the concept files |
+| Contact email | `eolacidrain@gmail.com` came with the concept files. `svacidrain@gmail.com` was on the site of 2022. `saveacidrain@gmail.com` is printed in the press for people who want to help. | The address from the concept files |
 
 The boat's length and the year he left Falmouth are settled. The contact email is still a question for Alex, and so is the timeline's sentence about the pandemic. They are listed in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
 
@@ -101,7 +101,7 @@ Answers from Alex, passed on by z on 9 December 2026. The questions that are sti
 |---|---|
 | Concept | 01 Story |
 | Length of the boat | 38 ft |
-| Year he left Falmouth | 2019, as on the current site |
+| Year he left Falmouth | 2019, as on the site of 2022 |
 | The timeline "The voyage so far" and the chapter texts | Good as they are |
 | The hospital photo and the cockpit photo with six crew | May be shown. The photo came from Alex himself. |
 | Where the boat is | Port Arthur, Texas, is correct |
@@ -113,10 +113,10 @@ Answers from Alex, passed on by z on 9 December 2026. The questions that are sti
 - A photo of the night on the Rio Dulce, or of the river. The blog article has none.
 - Photos of the repair work in Texas. There are none in the repo.
 
-Found since: the original report of the rescue episode on the Rio Dulce that the Best of SWLA feature describes. It is the NZ Herald piece in the press table. The feature describes the same night and cites the Herald. Until December 2026 the episode was left out of the mockups, because the report was missing.
+Found since: the original report of the rescue episode on the Rio Dulce that the Best of SWLA feature describes. It is the NZ Herald piece in the press table. The feature describes the same night and cites the Herald. Until December 2026 the episode was left out of the design concepts, because the report was missing.
 
 ## Using this material
 
-The rules for quoting and linking are in [concept-mockups.md](concept-mockups.md#rules-for-other-peoples-material). In short: link to the original, summarise in our own words, quote sparingly, and use no press photos or logos.
+The rules for quoting and linking are in [site.md](site.md#rules-for-other-peoples-material). In short: link to the original, summarise in our own words, quote sparingly, and use no press photos or logos.
 
 This repo is public. Do not add the text of a press piece to it, not even as a working file. Keep such a copy outside the repo, or untracked, and write down here only what it says, in our own words.
