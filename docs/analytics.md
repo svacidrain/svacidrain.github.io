@@ -52,12 +52,14 @@ Once a visitor has accepted, Google's container measures on its own: page views,
 | Event | When | Extra detail |
 |---|---|---|
 | `speaking_enquiry` | A click on an email link whose subject is "Speaking enquiry", such as "Enquire about a talk" | The text of the link |
-| `email_click` | A click on any other email link | The text of the link |
+| `email_click` | A click on any other email link | The text of the link. Where the link's text is the address itself, the words "email address" are sent instead. |
 | `book_click` | A click on a link to Amazon | `book_format`: paperback or kindle |
 | `social_click` | A click on a link to Instagram or Facebook | `network` |
 | `video_play` | A press on the play button of one of the two videos | The video's ID and title |
 
 The buttons "Book Alex to speak" only jump to the speaking section of the page. They are not counted. The enquiry is the click on the email link in that section.
+
+**No email address is sent to Analytics**, not even the site's own. Google's terms forbid personal data in event data, and an address is personal data whoever it belongs to.
 
 ## Still to do in Analytics
 
@@ -71,14 +73,14 @@ These are settings in the Analytics account, not in this repo:
 
 The script can be tried on a local build of the site (see the README for the build). Open a page, accept, and watch the network tab of the browser: `gtm.js` loads from `www.googletagmanager.com`, and requests to `…google-analytics.com/g/collect` carry `tid=G-ERQ0HGP926` and the name of each event in `en=`. To see the bar again, press "Cookie settings" or remove the entry `acidrain.analytics` from the page's local storage.
 
-Local visits that are accepted are sent to the real property, with `127.0.0.1` as the host name. The test for issue #13 kept them out: it ran in a browser in which Google's collection hosts were mapped to a closed port, so the tag loaded, but no hit arrived.
+Local visits that are accepted are sent to the real property, with `127.0.0.1` as the host name. The test for issue #13 kept them out: it ran in a browser in which Google's collection hosts were mapped to a closed port. The tag loaded, and the browser's network log shows that each of the 33 requests it tried to send to those hosts ended in "connection refused".
 
 What that test showed, on the homepage, the Story page and the blog article, at 1280 and 390 pixels:
 
 - First visit: the bar shows, no cookie is set, and nothing is requested from Google.
 - Decline: the bar closes and stays away on the next page. Still nothing from Google.
 - "Cookie settings", then Accept: the container loads, the cookies `_ga` and `_ga_ERQ0HGP926` are set, and a `page_view` goes to `G-ERQ0HGP926`.
-- The clicks send their events. `speaking_enquiry`, `email_click` and `social_click` were seen by name in the requests. `book_click` and `video_play` left the page in requests that bundle several events, whose content the browser's log does not show.
+- The clicks hand their events to the tag: all six on Story, three on the homepage and three on the article, which are the clicks that exist there. `page_view`, `speaking_enquiry`, `email_click` and `social_click` were also seen by name in the requests the browser tried to send. `book_click` and `video_play` left the page in requests that bundle several events, whose content the browser's log does not show.
 - On the next page after accepting, no bar shows and the container loads at once.
 - Withdrawing: the cookies are gone, and the next page requests nothing from Google.
 - No horizontal scrolling with the bar showing.

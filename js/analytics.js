@@ -103,7 +103,9 @@
     var href = link.getAttribute('href');
 
     if (/^mailto:/i.test(href)) {
-      track(/subject=speaking/i.test(href) ? 'speaking_enquiry' : 'email_click', { link_text: label(link) });
+      // Never send an email address to Analytics, not even the site's own: Google's terms forbid it.
+      var text = label(link);
+      track(/subject=speaking/i.test(href) ? 'speaking_enquiry' : 'email_click', { link_text: /@/.test(text) ? 'email address' : text });
       return;
     }
     if (/(^|\.)amazon\.[a-z.]+$/i.test(link.hostname)) {
