@@ -28,6 +28,17 @@ for f in index.html blog/night-on-the-rio-dulce/index.html js/analytics.js; do
   if cmp -s "$REPO/$f" "$tmp"; then echo "ok    live = repo  /${f%index.html}"; else echo "FAIL  live differs from this checkout  /${f%index.html}"; bad=1; fi
 done
 rm -f "$tmp"
-printf 'http://  answers %s\n' "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -m 20 "http://${B#https://}/")"
+# HTTPS is enforced (Settings -> Pages -> Enforce HTTPS, on since 10 December 2026): an http address must send
+# the reader on to the same address with https. After a change of that setting, GitHub's cache can go on serving
+# an http address it has stored for up to ten minutes.
+host="${B#https://}"
+for p in / /blog/night-on-the-rio-dulce/; do
+  got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -m 20 "http://$host$p")
+  if [ "$got" = "301 $B$p" ]; then echo "ok    http goes on to https  $p"; else echo "FAIL  http://$host$p answers: $got   (expected 301 $B$p)"; bad=1; fi
+done
+# The address without www must end at the https address with www.
+bare="${host#www.}"
+got=$(curl -s -o /dev/null -L -m 30 -w '%{url_effective} %{http_code}' "http://$bare/")
+if [ "$got" = "$B/ 200" ]; then echo "ok    http://$bare/ ends at $B/"; else echo "FAIL  http://$bare/ ends at: $got   (expected $B/ 200)"; bad=1; fi
 [ "$bad" = 0 ] && echo PASS || echo FAIL
 exit $bad

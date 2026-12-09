@@ -64,6 +64,7 @@ Notes:
 - **Videos load on click.** Each video is first shown as a panel with the title and a play button. Only when the reader presses play does the page load the player, from `youtube-nocookie.com`. Each video block also links to the report on KPLC and to the video on YouTube.
 - **Social links are plain links.** The two icons are drawn inside the page as inline SVG. No feed is embedded, and nothing is loaded from Instagram or Facebook.
 - **Open to search engines.** Neither page carries `noindex`. Each names its canonical address, with `https` and `www`.
+- **Always over HTTPS.** An `http://` address sends the reader on to the same address with `https://`, and the address without `www` ends at the one with it. That is a setting of the repo on GitHub, not a file: Settings → Pages → Enforce HTTPS. It has been on since 10 December 2026 and can only be changed from the owner account.
 - **Served as they are.** The files have no front matter, so GitHub Pages copies them without changing them.
 
 ## The blog article
@@ -125,7 +126,6 @@ Left out on purpose:
 - **Copy that came with the concept files** was kept and not checked against a source: the headline, the introduction, the chapter lines and the talk format. The timeline, the press summaries and the book details were written from the sources in [research.md](research.md). In December 2026 the timeline, the chapter texts and the speaking details were found good as they are, and the contact email was replaced; what was confirmed is listed in [research.md](research.md#confirmed-by-alex).
 - **Page weight.** The photos are the original files, not resized. The homepage loads about 3.6 MB once the reader has scrolled to the end; the three largest photos are between 0.8 and 1 MB each. The article's two photos add up to about 0.85 MB. Issue [#16](https://github.com/svacidrain/svacidrain.github.io/issues/16) is about making them smaller.
 - **The Amazon rating is a snapshot** (5.0 from 12 ratings, checked on 5 December 2026).
-- **HTTPS is not enforced.** `https://www.svacidrain.com/` works, and both pages name it as their canonical address. But `http://www.svacidrain.com/` also answers, without sending the reader on to `https`. The switch is in the repo's settings on GitHub: Settings → Pages → Enforce HTTPS. It needs the owner account; the account that makes the changes here can push and merge, and GitHub refused the setting from it on 9 December 2026.
 - **No "not found" page of its own.** A wrong address shows GitHub's standard page. Issue [#17](https://github.com/svacidrain/svacidrain.github.io/issues/17).
 - **No privacy page.** The consent bar explains itself in two sentences; there is no page to link from it. Issue [#18](https://github.com/svacidrain/svacidrain.github.io/issues/18).
 - **Tested in headless Chrome only.** No accessibility or performance review was done. The tools are in [testing/](testing/README.md).
@@ -148,7 +148,7 @@ On the live site, on 9 December 2026, after GitHub had built the merged commit w
 
 - The homepage, the article, the script, the book cover and the photos answer. The two pages and the script are byte for byte the files in the repo.
 - The addresses of the 2022 site answer "not found": its six sample pages, its feed, its contact form, the licence file, and a sample of its stylesheets, scripts and images. So do the three concept previews, `README.md`, `docs/site.md` and the stylesheet of GitHub's default theme.
-- `http://www.svacidrain.com/` answers with the page instead of sending the reader on to `https`; see the known limits.
+- `http://www.svacidrain.com/` answered with the page instead of sending the reader on to `https`. That was put right the next day, when Enforce HTTPS was switched on from the owner account; the account that makes the changes here can push and merge, but not change the repo's settings.
 - A first visit in a fresh browser shows the consent bar, writes nothing to the console and requests nothing from Tag Manager or Analytics. What happens after "Accept" is in [analytics.md](analytics.md#the-check-on-the-live-site).
 
 The tests in this section are scripts in the repo; [testing/README.md](testing/README.md) says how to run them. They were run once more from there on 9 December 2026, on the site as it went live, and passed.

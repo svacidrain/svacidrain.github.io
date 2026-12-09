@@ -53,7 +53,7 @@ docs/testing/live-check.sh
 
 It asks www.svacidrain.com for three groups of addresses: the pages and files of the site (must answer 200), the repo's documentation and the stylesheet of GitHub's default theme (must answer 404), and the addresses of the 2022 site and of the three concept previews (must answer 404). It then compares the two pages and the script with the checkout, byte for byte. Run it on `main` after a merge, once GitHub has finished building; on a branch whose pages differ from `main` the comparison fails, as it should.
 
-The last line of its output shows what the `http://` address answers. `200` means that HTTPS is not enforced; see [site.md](../site.md#known-limits).
+Last, it checks that HTTPS is enforced: the `http://` address of each page must send the reader on to the same address with `https://`, and the address without `www` must end at the one with it. If that fails right after the setting was changed on GitHub, wait ten minutes: GitHub's cache serves a stored `http://` answer for that long.
 
 ## One real visit: `live-visit.sh`
 
@@ -102,5 +102,5 @@ Two things to know:
 9 December 2026, Chrome 150, on the site as merged that day (commit `1ee8196`):
 
 - `run.sh`: pass. Homepage: 30 links and files inside the site, 18 of them with an anchor, none broken. Article: 18 and 13. Fourteen width checks passed. The consent steps passed on both pages at both widths; the clicks handed over six events on the homepage and three on the article. The tag tried to send 18 hits, and all 18 were refused.
-- `live-check.sh`: pass. The `http://` address answers 200.
+- `live-check.sh`: pass. At that time the `http://` address still answered with the page. Run again on 10 December 2026, after Enforce HTTPS had been switched on: pass, with both pages and the address without `www` going on to `https://`.
 - `live-visit.sh`: three page views sent, each answered with 204.
