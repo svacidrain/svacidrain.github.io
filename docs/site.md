@@ -147,7 +147,7 @@ When the design became the site (issue #15), in headless Chrome 150, on a Jekyll
 On the live site, on 9 December 2026, after GitHub had built the merged commit without an error (`docs/testing/live-check.sh` repeats the first three):
 
 - The homepage, the article, the script, the book cover and the photos answer. The two pages and the script are byte for byte the files in the repo.
-- The addresses of the 2022 site answer "not found": its six sample pages, its feed, its contact form, its stylesheets, scripts and images, and the licence file. So do the three concept previews, `README.md`, the files in `docs/` and the stylesheet of GitHub's default theme.
+- The addresses of the 2022 site answer "not found": its six sample pages, its feed, its contact form, the licence file, and a sample of its stylesheets, scripts and images. So do the three concept previews, `README.md`, `docs/site.md` and the stylesheet of GitHub's default theme.
 - `http://www.svacidrain.com/` answers with the page instead of sending the reader on to `https`; see the known limits.
 - A first visit in a fresh browser shows the consent bar, writes nothing to the console and requests nothing from Tag Manager or Analytics. What happens after "Accept" is in [analytics.md](analytics.md#the-check-on-the-live-site).
 
