@@ -24,6 +24,7 @@ Read more:
 
 - [docs/concept-mockups.md](docs/concept-mockups.md): what the three mockups and the blog article contain and how they are made.
 - [docs/research.md](docs/research.md): the press coverage, the videos, the book details and the facts behind the copy.
+- [docs/analytics.md](docs/analytics.md): Google Analytics, the consent banner and what is measured.
 - [Issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3): Alex's answers so far and the questions that are still open.
 
 Building Story as the live site is the next step. It has not been planned yet. Journal and Forty stay online until that build removes them.
@@ -38,6 +39,7 @@ Building Story as the live site is the next step. It has not been planned yet. J
 | `_posts/` | The six "experiences" tiles and their pop-ups. Not a blog: every file here becomes a tile on the homepage. |
 | `_data/template.yml` | Colours and fonts of the current site. |
 | `css/`, `js/`, `img/` | Styles, scripts and images of the current site. |
+| `js/analytics.js` | Google Analytics behind a consent banner. Shared by the homepage, the Story page and the blog article. |
 | `new/` | Alex's photos for the redesign, added in December 2026. |
 | `acid-rain-*.html` | The three concept mockups. Each is one self-contained file. |
 | `blog/` | Blog articles in Story's look, one folder per article. Each is one self-contained file, like the mockups. |
