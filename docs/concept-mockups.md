@@ -139,7 +139,7 @@ Left out on purpose:
 These are fine for a mockup and should be fixed in the real build:
 
 - **Page weight.** The photos are the original files, not resized. Story and Journal load about 3.6 MB, Forty about 4 MB. The three largest photos are between 0.8 and 1 MB each.
-- **Copy that came with the concept files** was kept and not checked against a source: the headlines, the introduction, the chapter lines, the talk format, the quote on Journal's photo rail and the contact email. The timeline, the numbers, the press summaries and the book details were written from the sources in [research.md](research.md).
+- **Copy that came with the concept files** was kept and not checked against a source: the headlines, the introduction, the chapter lines, the talk format, the quote on Journal's photo rail and the contact email. The timeline, the numbers, the press summaries and the book details were written from the sources in [research.md](research.md). In December 2026 Alex found the timeline and the chapter texts good as they are; what he confirmed is listed in [research.md](research.md#confirmed-by-alex).
 - **The Amazon rating is a snapshot** (5.0 from 12 ratings, checked on 5 December 2026).
 - **Tested in Chrome only**, at desktop width and at 390 pixels. No accessibility or performance review was done.
 
