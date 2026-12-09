@@ -59,6 +59,7 @@ The buttons "Book Alex to speak" only jump to the speaking section of the page. 
 
 These are settings in the Analytics account, not in this repo:
 
+- **See a visit arrive.** Open the live site, press "Accept" and watch the Realtime report. This has not been confirmed yet; see [the check on the live site](#the-check-on-the-live-site) below.
 - **Key events.** Mark `speaking_enquiry` and `book_click` as key events, so that Analytics reports them as results. An event can be marked once it has arrived for the first time.
 - **Data retention.** A new property keeps detailed data for two months. Analytics can be set to keep it for fourteen.
 - **Access for Alex**, if he should see the numbers.
@@ -68,6 +69,8 @@ These are settings in the Analytics account, not in this repo:
 The script can be tried on a local copy of the site (see the README). Open a page, accept, and watch the network tab of the browser: `gtm.js` loads from `www.googletagmanager.com`, and requests to `…google-analytics.com/g/collect` carry `tid=G-ERQ0HGP926` and the name of each event in `en=`. To see the bar again, press "Cookie settings" or remove the entry `acidrain.analytics` from the page's local storage.
 
 Local visits that are accepted are sent to the real property, with `127.0.0.1` as the host name. The test for issue #13 kept them out: it ran in a browser in which Google's collection hosts were mapped to a closed port. The tag loaded, and the browser's network log shows that each of the 33 requests it tried to send to those hosts ended in "connection refused".
+
+The test is a script in the repo: `docs/testing/run.sh`, described in [testing/README.md](testing/README.md). It was run again from there on 9 December 2026, on the site as it went live. The result was the same; that run tried to send 18 hits, and all 18 were refused.
 
 What that test showed, at 1280 and 390 pixels. It was first run on the homepage of 2022, on the design that is now the homepage, and on the blog article. When the design became the site (issue #15), it was run again on the homepage and the article, with the same result:
 
@@ -79,8 +82,28 @@ What that test showed, at 1280 and 390 pixels. It was first run on the homepage 
 - Withdrawing: the cookies are gone, and the next page requests nothing from Google.
 - No horizontal scrolling with the bar showing.
 
+## The check on the live site
+
+On 9 December 2026, after the site went live:
+
+- **Before a choice, nothing goes to Google.** A first visit in a fresh browser showed the bar, wrote nothing to the console and made no request to Tag Manager or Analytics.
+- **After "Accept", the page view is sent and Google takes it.** A scripted Chrome opened the live homepage, pressed "Accept" and went on to the article (`docs/testing/live-visit.sh`). The container loaded, the cookies `_ga` and `_ga_ERQ0HGP926` were set, and a `page_view` for each page went to `region1.google-analytics.com/g/collect` with `tid=G-ERQ0HGP926`. Google answered each one with status 204, which is its answer to a hit it has received. The hits carried `gcs=G101`: ad storage denied, analytics storage granted, as the script sets it.
+- **Not confirmed: that the visits show in the reports.** A 204 says that the hit arrived, not that it was counted. While the site was being browsed that evening, Realtime showed no user; whether "Accept" had been pressed in that browser is not known. Nobody has yet reported seeing a visit in Analytics.
+
+**Test visits in the data.** That check made three page views in two visits, at 22:22 and 22:24 UTC on 9 December 2026, from Chrome on a Mac. They are real hits to the real property. If Analytics counted them, they are in the numbers of that day.
+
+## When your own visit does not show in Realtime
+
+In the order to try:
+
+1. **Press "Accept".** Nothing is sent before that, and nothing after "Decline". To get the bar back, press "Cookie settings" at the foot of the page.
+2. **Try a browser without a blocker.** Ad and content blockers stop the tag. So do Brave, Firefox with strict tracking protection, and DNS filters such as Pi-hole, NextDNS and AdGuard. In the browser's network tab a blocked tag shows as a failed request to `www.googletagmanager.com` or to `…google-analytics.com`.
+3. **Run `docs/testing/live-visit.sh`.** It shows whether the site sends the hit and whether Google answers with 204. If it does and Realtime still shows nothing after a minute, the site is not the cause.
+4. **Then look in Analytics:** that the report is open on the property with the stream `G-ERQ0HGP926`, and under Admin → Data filters that no active filter leaves out your traffic.
+
 ## Known limits
 
+- **Not yet seen in a report.** See [the check on the live site](#the-check-on-the-live-site).
 - **No privacy page.** The bar explains itself in two sentences. The site has no privacy or cookie policy to link to.
 - **The bar covers the foot of the page** until it is answered: on a first visit the last lines of the footer sit behind it.
-- **Tested in headless Chrome only.**
+- **Tested in headless Chrome only.** The tools are in [testing/](testing/README.md).

@@ -125,16 +125,17 @@ Left out on purpose:
 - **Copy that came with the concept files** was kept and not checked against a source: the headline, the introduction, the chapter lines and the talk format. The timeline, the press summaries and the book details were written from the sources in [research.md](research.md). In December 2026 the timeline, the chapter texts and the speaking details were found good as they are, and the contact email was replaced; what was confirmed is listed in [research.md](research.md#confirmed-by-alex).
 - **Page weight.** The photos are the original files, not resized. The homepage loads about 3.6 MB once the reader has scrolled to the end; the three largest photos are between 0.8 and 1 MB each. The article's two photos add up to about 0.85 MB. Issue [#16](https://github.com/svacidrain/svacidrain.github.io/issues/16) is about making them smaller.
 - **The Amazon rating is a snapshot** (5.0 from 12 ratings, checked on 5 December 2026).
+- **HTTPS is not enforced.** `https://www.svacidrain.com/` works, and both pages name it as their canonical address. But `http://www.svacidrain.com/` also answers, without sending the reader on to `https`. The switch is in the repo's settings on GitHub: Settings → Pages → Enforce HTTPS. It needs the owner account; the account that makes the changes here can push and merge, and GitHub refused the setting from it on 9 December 2026.
 - **No "not found" page of its own.** A wrong address shows GitHub's standard page. Issue [#17](https://github.com/svacidrain/svacidrain.github.io/issues/17).
 - **No privacy page.** The consent bar explains itself in two sentences; there is no page to link from it. Issue [#18](https://github.com/svacidrain/svacidrain.github.io/issues/18).
-- **Tested in headless Chrome only.** No accessibility or performance review was done.
+- **Tested in headless Chrome only.** No accessibility or performance review was done. The tools are in [testing/](testing/README.md).
 
 ## How it was tested
 
 When the design became the site (issue #15), in headless Chrome 150, on a Jekyll build of the committed files:
 
 - The build publishes seventeen files and nothing else: the two pages, `js/analytics.js`, the book cover, the twelve photos in `new/` and `CNAME`. The two pages and the script are byte for byte the files in the repo.
-- GitHub Pages adds one thing that a local build does not show: the stylesheet of its default theme, at `/assets/css/style.css`. The old site had it too, and no page uses it. `theme: null` in `_config.yml` is meant to switch it off. That line could not be tried before the merge, because only GitHub's own build has the theme.
+- GitHub Pages adds one thing that a local build does not show: the stylesheet of its default theme, at `/assets/css/style.css`. The old site had it too, and no page uses it. `theme: null` in `_config.yml` switches it off. That line could not be tried before the merge, because only GitHub's own build has the theme; on the live site the address now answers "not found".
 - Every link and file inside the site resolves, and every anchor exists: 30 on the homepage, 18 on the article.
 - No wording of the preview phase is left in either page.
 - Both pages were measured at seven widths from 390 to 1440 pixels, with the consent bar showing: no horizontal scrolling, nothing sticks out of the page, no image fails to load, and nothing is requested from another site.
@@ -143,7 +144,14 @@ When the design became the site (issue #15), in headless Chrome 150, on a Jekyll
 - The top and the bottom of the homepage, the end of its timeline, and the article's photos at 1280 and 390 pixels were looked at in screenshots.
 - The four photos and the new contact address came after the first round of these tests. Everything in this list was run again on the final state.
 
-The checks on the live site after the merge are recorded in the pull request of issue #15.
+On the live site, on 9 December 2026, after GitHub had built the merged commit without an error (`docs/testing/live-check.sh` repeats the first three):
+
+- The homepage, the article, the script, the book cover and the photos answer. The two pages and the script are byte for byte the files in the repo.
+- The addresses of the 2022 site answer "not found": its six sample pages, its feed, its contact form, its stylesheets, scripts and images, and the licence file. So do the three concept previews, `README.md`, the files in `docs/` and the stylesheet of GitHub's default theme.
+- `http://www.svacidrain.com/` answers with the page instead of sending the reader on to `https`; see the known limits.
+- A first visit in a fresh browser shows the consent bar, writes nothing to the console and requests nothing from Tag Manager or Analytics. What happens after "Accept" is in [analytics.md](analytics.md#the-check-on-the-live-site).
+
+The tests in this section are scripts in the repo; [testing/README.md](testing/README.md) says how to run them. They were run once more from there on 9 December 2026, on the site as it went live, and passed.
 
 Earlier, while the design was a preview: every image loads at desktop width and at 390 pixels; both videos play inside the page; all external links answered with status 200, and the two Amazon links were opened to confirm that they show the paperback and the Kindle edition; the two social addresses answer.
 

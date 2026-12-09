@@ -15,6 +15,7 @@ Read more:
 - [docs/site.md](docs/site.md): what the pages contain, how they are made, their known limits and their history.
 - [docs/research.md](docs/research.md): the press coverage, the videos, the book details and the facts behind the copy.
 - [docs/analytics.md](docs/analytics.md): Google Analytics, the consent banner and what is measured.
+- [docs/testing/README.md](docs/testing/README.md): the scripts that test the site, and how to run them.
 - [Issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3): Alex's answers so far and the questions that are still open.
 
 ## What is in the repo
@@ -67,7 +68,9 @@ The repo has no Gemfile. GitHub Pages builds the live site with its own Jekyll (
 1. An issue says what should change and why.
 2. A branch from `main` holds the change. It is named `<type>/<issue number>-<short-name>`, for example `feat/15-launch-story`.
 3. Commits follow [Conventional Commits](https://www.conventionalcommits.org/). A pull request closes the issue.
-4. Merging the pull request publishes the change.
+4. Before the merge, `docs/testing/run.sh` tests the pages in a browser, without sending anything to Analytics.
+5. Merging the pull request publishes the change.
+6. After the merge, `docs/testing/live-check.sh` checks the live site.
 
 ## Licence
 
