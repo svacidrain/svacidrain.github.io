@@ -57,6 +57,12 @@ h1,h2{font-family:var(--serif);font-weight:500}
 .body p+p{margin-top:20px}
 .body a,.source p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
+/* two portrait photos side by side */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:48px 0}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--panel)}
+.photos figcaption{font-size:12.5px;font-style:italic;line-height:1.5;margin-top:8px;opacity:.85}
+
 .pull{margin:56px 0;padding:0;text-align:center}
 .pull blockquote{margin:0 auto;max-width:17em;font:italic clamp(27px,3.4vw,40px)/1.22 var(--serif);letter-spacing:-.02em}
 .pull cite{display:block;margin-top:20px;font:normal 700 11px/1.5 Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase}
@@ -74,6 +80,7 @@ h1,h2{font-family:var(--serif);font-weight:500}
   .article h1{font-size:44px}
   .body{margin-top:34px}
   .body p{font-size:17px}
+  .photos{gap:12px;margin:38px 0}
   .pull{margin:44px 0}
   .source{padding:28px 24px 30px;margin-top:50px}
 }
@@ -119,7 +126,20 @@ h1,h2{font-family:var(--serif);font-weight:500}
       <p>On 8 February 2025, the woman who cleaned a catamaran anchored in the Rio Dulce found its owner on board, gravely ill. The alarm went round a private Facebook group for the river’s boaters. The sick man was Peter Beckett, 68, an expatriate New Zealander and former Napier city councillor who had spent the past few years living on his boat in Central America. Alex had never met him.</p>
 
       <p>Alex was nearby. Just over a year earlier he had been the one taken off his boat in these waters, with a brain haemorrhage that was followed by strokes and a flight to hospital in Britain. He knew what it is to be in pain on a boat, and he went at once. He was not sure he was the right man for it: his dinghy has a two-horsepower outboard.</p>
+    </div>
 
+    <div class="photos">
+      <figure>
+        <img src="/new/Acid_Rain_in_Guatemala.jpeg" alt="A white ketch moored at a wooden dock on calm water, with other masts and wooded banks behind her" width="1536" height="2048" loading="lazy">
+        <figcaption>Acid Rain at the dock in Guatemala.</figcaption>
+      </figure>
+      <figure>
+        <img src="/new/dinghy_at_the_dock_in_Guatemala.jpeg" alt="A small inflatable dinghy with an outboard motor, tied to a dock and loaded with shopping and a gas bottle" width="1504" height="2000" loading="lazy">
+        <figcaption>The dinghy and its small outboard, at the dock.</figcaption>
+      </figure>
+    </div>
+
+    <div class="body">
       <p>The river was pitch black. All he had to go on was that the catamaran lay near one of the hotels, and her lights were off. It took him a long time to find her.</p>
 
       <p>On board, a doctor was giving Beckett something for the pain. Alex, one of the first to arrive, stayed at his side, talked to him and told him he would be all right. Then four Bomberos came: volunteer firefighters whose work here runs from fighting fires to medical care. They wanted him off the boat quickly, but they doubted that their small launch could safely carry a man of his size. It might tip, and a bigger one could not come before morning.</p>
