@@ -12,4 +12,3 @@ theme: null
 exclude:
   - README.md   # repo documentation; Pages would turn every Markdown file into a page
   - docs
-  - LICENSE     # licence of the 2022 theme, see README

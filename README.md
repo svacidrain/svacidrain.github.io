@@ -29,7 +29,6 @@ Read more:
 | `CNAME` | The custom domain, www.svacidrain.com. Without it the domain stops working. |
 | `_config.yml` | Tells GitHub Pages what to leave out of the website. |
 | `docs/` | Documentation. Not published. |
-| `LICENSE` | See [Licence](#licence). Not published. |
 
 ## Preview on your machine
 
@@ -72,4 +71,4 @@ The repo has no Gemfile. GitHub Pages builds the live site with its own Jekyll (
 
 ## Licence
 
-`LICENSE` holds the Apache License 2.0 that came with the theme of the 2022 site. That theme is no longer in the repo. The file has been kept for now and is not published. Whether it should stay, and which terms apply to the present pages, texts and photos, has not been decided.
+The repo has no licence file. Until December 2026 it held the Apache License 2.0 that came with the theme of the 2022 site. The file was removed together with that theme, because it would have read as a licence for the present pages, for Alex's texts and for his photos, which nobody has granted. It is in the git history, see [docs/site.md](docs/site.md#history).
