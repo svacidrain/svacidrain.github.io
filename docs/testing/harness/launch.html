@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>launch harness</title>
+<style>html,body{margin:0;background:#888}iframe{display:block;border:0;height:900px;background:#fff}</style>
+<iframe id="f"></iframe>
+<script>
+// The pages to test come from run.sh: launch.html?pages=/,/blog/some-article/
+var PAGES = (new URLSearchParams(location.search).get('pages') || '/').split(',');
+var WIDTHS = [1440, 1280, 1060, 900, 800, 600, 390];
+var f = document.getElementById('f'), out = { pages: [], widths: [] };
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function load(u, w) { return new Promise(function (r) { f.style.width = w + 'px'; f.onload = function () { setTimeout(r, 500); }; f.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now() + w; }); }
+var docs = {};
+async function docOf(path) {
+  if (!(path in docs)) {
+    var res = await fetch(path, { cache: 'no-store' });
+    docs[path] = { status: res.status, doc: res.ok && /html/.test(res.headers.get('content-type') || '') ? new DOMParser().parseFromString(await res.text(), 'text/html') : null };
+  }
+  return docs[path];
+}
+(async function () {
+  try {
+    localStorage.removeItem('acidrain.analytics');
+    for (var p = 0; p < PAGES.length; p++) {
+      await load(PAGES[p], 1280);
+      var d = f.contentDocument, rec = { page: PAGES[p], local: 0, external: 0, bad: [], hashes: 0 };
+      rec.title = d.title;
+      rec.description = (d.querySelector('meta[name=description]') || {}).content;
+      rec.robots = (d.querySelector('meta[name=robots]') || {}).content || null;
+      rec.canonical = (d.querySelector('link[rel=canonical]') || {}).href || null;
+      rec.h1 = (d.querySelector('h1') || {}).textContent.replace(/\s+/g, ' ').trim();
+      var html = d.documentElement.outerHTML;
+      rec.leftovers = (html.match(/.{0,40}(acid-rain-|noindex|concept|previewnote|\bpreview\b|switcher|mockup).{0,40}/gi) || []).map(function (x) { return x.replace(/\s+/g, ' '); });
+      var refs = [];
+      d.querySelectorAll('a[href], link[href]').forEach(function (e) { refs.push(e.getAttribute('href')); });
+      d.querySelectorAll('img[src], script[src], iframe[src], source[src], video[src]').forEach(function (e) { refs.push(e.getAttribute('src')); });
+      d.querySelectorAll('use').forEach(function (e) { refs.push(e.getAttribute('href') || e.getAttribute('xlink:href')); });
+      for (var i = 0; i < refs.length; i++) {
+        var raw = refs[i]; if (!raw) continue;
+        if (/^(mailto:|tel:)/i.test(raw)) continue;
+        var url = new URL(raw, f.contentWindow.location.href.split('?')[0]);
+        if (url.origin !== location.origin) { rec.external++; continue; }
+        rec.local++;
+        var same = url.pathname === PAGES[p];
+        var target = same ? { status: 200, doc: d } : await docOf(url.pathname);
+        if (target.status !== 200) { rec.bad.push(raw + ' -> ' + target.status); continue; }
+        if (url.hash) { rec.hashes++; if (!target.doc || !target.doc.getElementById(decodeURIComponent(url.hash.slice(1)))) rec.bad.push(raw + ' -> no element with that id'); }
+      }
+      rec.images = d.images.length;
+      out.pages.push(rec);
+    }
+    for (var p2 = 0; p2 < PAGES.length; p2++) for (var k = 0; k < WIDTHS.length; k++) {
+      localStorage.removeItem('acidrain.analytics');
+      await load(PAGES[p2], WIDTHS[k]);
+      var dd = f.contentDocument, win = f.contentWindow, root = dd.documentElement, over = [];
+      dd.querySelectorAll('img[loading=lazy]').forEach(function (i) { i.loading = 'eager'; });
+      await wait(700);
+      dd.querySelectorAll('body *').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width && (r.right > root.clientWidth + 0.5 || r.left < -0.5)) over.push(el.tagName.toLowerCase() + '.' + (el.className.baseVal === undefined ? el.className : ''));
+      });
+      out.widths.push({ page: PAGES[p2], width: WIDTHS[k], hscroll: root.scrollWidth > root.clientWidth, overflowing: over.slice(0, 6),
+        banner: !!dd.querySelector('.ar-consent'), settings: !!dd.querySelector('.ar-consent-foot button'),
+        brokenImages: [].filter.call(dd.images, function (i) { return i.complete && !i.naturalWidth; }).map(function (i) { return i.getAttribute('src'); }),
+        notLoaded: [].filter.call(dd.images, function (i) { return !i.complete; }).length,
+        offsite: win.performance.getEntriesByType('resource').map(function (e) { return e.name; }).filter(function (n) { return n.indexOf(location.origin) !== 0; }),
+        switcher: !!dd.querySelector('.concepts'), note: !!dd.querySelector('.previewnote') });
+    }
+  } catch (err) { out.error = String(err && err.stack || err).slice(0, 500); }
+  await fetch('/__t/report', { method: 'POST', body: JSON.stringify(out) });
+  document.title = 'done';
+})();
+</script>

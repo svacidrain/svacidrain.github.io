@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>consent harness</title>
+<style>html,body{margin:0;background:#888}iframe{display:block;border:0;height:900px;background:#fff}</style>
+<iframe id="f"></iframe>
+<script>
+var q = new URLSearchParams(location.search), u = q.get('u'), w = +q.get('w') || 1280;
+var f = document.getElementById('f'); f.style.width = w + 'px';
+var KEY = 'acidrain.analytics', log = [];
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function load() {
+  return new Promise(function (r) {
+    f.onload = function () {
+      // keep test clicks from leaving the page
+      f.contentDocument.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href]')) e.preventDefault(); });
+      setTimeout(r, 800);
+    };
+    f.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
+  });
+}
+function layer(from) {
+  return (f.contentWindow.dataLayer || []).slice(from || 0).map(function (e) {
+    if (e && typeof e.length === 'number' && !Array.isArray(e)) {
+      return Array.prototype.slice.call(e).map(function (x) { return (x && typeof x === 'object' && !(x instanceof f.contentWindow.Date)) ? JSON.stringify(x) : String(x).slice(0, 24); }).join(' | ');
+    }
+    try { return 'obj ' + JSON.stringify(e).slice(0, 90); } catch (err) { return 'obj'; }
+  });
+}
+function snap(step, extra) {
+  var d = f.contentDocument, win = f.contentWindow, root = d.documentElement;
+  var off = win.performance.getEntriesByType('resource').map(function (e) { return e.name; })
+    .filter(function (n) { return n.indexOf(location.origin) !== 0; }).map(function (n) { return n.slice(0, 110); });
+  var rec = { step: step, banner: !!d.querySelector('.ar-consent'), settingsLink: !!d.querySelector('.ar-consent-foot button'),
+    stored: (localStorage.getItem(KEY) || '').replace(/"at":\d+/, '"at":N'), gtmScript: !!d.querySelector('script[src*="googletagmanager.com/gtm.js"]'),
+    offsite: off, hscroll: root.scrollWidth > root.clientWidth, cookies: d.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); }).filter(Boolean) };
+  for (var k in (extra || {})) rec[k] = extra[k];
+  log.push(rec);
+}
+function click(sel, pick) {
+  var els = [].slice.call(f.contentDocument.querySelectorAll(sel));
+  var el = pick ? els.filter(pick)[0] : els[0];
+  if (!el) return false;
+  el.dispatchEvent(new f.contentWindow.MouseEvent('click', { bubbles: true, cancelable: true, view: f.contentWindow }));
+  return true;
+}
+(async function () {
+  try {
+    localStorage.removeItem(KEY);
+    await load(); snap('1 first visit');
+    click('.ar-consent button[data-choice="denied"]'); await wait(400); snap('2 declined');
+    await load(); snap('3 next page after decline');
+    click('.ar-consent-foot button'); await wait(300); snap('4 cookie settings pressed');
+    click('.ar-consent button[data-choice="granted"]'); await wait(7000); snap('5 accepted', { dataLayer: layer(0).slice(0, 6) });
+    var from = (f.contentWindow.dataLayer || []).length, done = {};
+    var clicks = [
+      ['speaking', 'a[href^="mailto:"]', function (a) { return /subject=speaking/i.test(a.getAttribute('href')); }],
+      ['email', 'a[href^="mailto:"]', function (a) { return !/subject=speaking/i.test(a.getAttribute('href')); }],
+      ['book', 'a[href*="amazon."]'],
+      ['instagram', 'a[href*="instagram.com"]'],
+      ['facebook', 'a[href*="facebook.com"]'],
+      ['video', '.video[data-yt] button']
+    ];
+    for (var i = 0; i < clicks.length; i++) { done[clicks[i][0]] = click(clicks[i][1], clicks[i][2]); await wait(2600); }
+    snap('6 after clicks', { clicked: done, pushed: layer(from).filter(function (x) { return x.indexOf('event |') === 0; }) });
+    await load(); await wait(5000); snap('7 next page after accept');
+    click('.ar-consent-foot button'); await wait(300); click('.ar-consent button[data-choice="denied"]'); await wait(700);
+    snap('8 withdrawn', { last: layer(0).slice(-1) });
+    await load(); await wait(1500); snap('9 next page after withdrawing');
+  } catch (err) { log.push({ step: 'ERROR', message: String(err && err.stack || err).slice(0, 400) }); }
+  await fetch('/__t/report', { method: 'POST', body: JSON.stringify({ url: u, width: w, log: log }) });
+  document.title = 'done';
+})();
+</script>

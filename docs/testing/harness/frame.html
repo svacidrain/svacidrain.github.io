@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>harness</title>
+<style>html,body{margin:0;background:#888}iframe{display:block;border:0;background:#fff}pre{font:12px/1.4 monospace;background:#fff;margin:0;padding:8px;white-space:pre-wrap}</style>
+<iframe id="f"></iframe>
+<pre id="out">pending</pre>
+<script>
+var q = new URLSearchParams(location.search);
+var w = +q.get('w') || 1280, u = q.get('u'), report = q.get('report') === '1';
+var f = document.getElementById('f'), out = document.getElementById('out');
+f.style.width = w + 'px'; f.style.height = '800px';
+if (!report) out.remove();
+f.addEventListener('load', function () {
+  var d = f.contentDocument, win = f.contentWindow, root = d.documentElement;
+  setTimeout(function () {
+    var over = [];
+    d.querySelectorAll('body *').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width && (r.right > root.clientWidth + 0.5 || r.left < -0.5)) over.push(el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? '.' + el.className : '') + ' right=' + Math.round(r.right));
+    });
+    var imgs = Array.from(d.images).filter(function (i) { return i.loading !== 'lazy' || i.complete; });
+    var broken = Array.from(d.images).filter(function (i) { return i.complete && !i.naturalWidth; }).map(function (i) { return i.getAttribute('src'); });
+    var res = win.performance.getEntriesByType('resource').map(function (e) { return e.name; });
+    var offsite = res.filter(function (n) { return n.indexOf(location.origin) !== 0; });
+    var data = { url: u, width: w, clientWidth: root.clientWidth, scrollWidth: root.scrollWidth, hscroll: root.scrollWidth > root.clientWidth, height: root.scrollHeight, overflowing: over.slice(0, 12), brokenImages: broken, requests: res.length, offsiteRequests: offsite, h1: (d.querySelector('h1') || {}).textContent, navWraps: (function () { var a = Array.from(d.querySelectorAll('header nav > a')); return a.some(function (x) { return x.getClientRects().length > 1; }); })() };
+    data.tops = Array.from(d.querySelectorAll('h3,.src')).filter(function (e) { return /Rio Dulce|NZ Herald/.test(e.textContent); }).map(function (e) { return e.tagName + ':' + Math.round(e.getBoundingClientRect().top + win.scrollY); });
+    data.steps = d.querySelectorAll('.timeline > li').length; data.cuttings = d.querySelectorAll('.cuttings > li').length;
+    f.style.height = (+q.get('vh') || root.scrollHeight) + 'px';
+    f.style.marginTop = -(+q.get('y') || 0) + 'px';
+    if (report) out.textContent = 'RESULT ' + JSON.stringify(data);
+    document.title = 'done';
+  }, 400);
+});
+f.src = u;
+</script>
