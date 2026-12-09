@@ -81,7 +81,7 @@ This is the fact sheet behind the timeline and the numbers in the mockups. It fo
 | Point | What the sources say | What the mockups use |
 |---|---|---|
 | Length of the boat | 38 ft in the press. 39 ft on the current site (`_includes/about_us.html`). Settled by Alex in December 2026: 38 ft. The current site is corrected in pull request #10. | 38 ft |
-| Year he left Falmouth | 2019 on the current site (`_config.yml`). The press says he left when he lost his job during the pandemic. | No year |
+| Year he left Falmouth | 2019 on the current site (`_config.yml`). The press says he left when he lost his job during the pandemic. Settled by Alex in December 2026: 2019. | No year. The timeline's "Departure" step still says his job went in the pandemic, which does not fit 2019. |
 | Year the boat came ashore | 2025 in every report from that time. KPLC's report of April 2026 says 2024. | 2025 |
 | How he heard that she was found | A call from the Cameron Parish Sheriff's Office (Practical Boat Owner). A Facebook message from the same office, after an earlier call from the Coast Guard that she had been seen at sea (American Press, 10 May 2025). | "A call from Louisiana", "six weeks later" |
 | Name of the beach | Johnson Bayou (KPLC, American Press). One photo caption in Practical Boat Owner says Holly Beach. | Johnson Bayou |
@@ -91,7 +91,21 @@ This is the fact sheet behind the timeline and the numbers in the mockups. It fo
 | When the sailor on the Rio Dulce died | The NZ Herald's piece of 28 February 2025 says "late last month", and gives 8 February as the day he was found ill. The two do not fit. | No date |
 | Contact email | `eolacidrain@gmail.com` came with the concept files. `svacidrain@gmail.com` is on the current site. `saveacidrain@gmail.com` is printed in the press for people who want to help. | The address from the concept files |
 
-The boat's length is settled. The year he left Falmouth and the contact email are still questions for Alex. They are listed in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
+The boat's length and the year he left Falmouth are settled. The contact email is still a question for Alex, and so is the timeline's sentence about the pandemic. They are listed in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
+
+## Confirmed by Alex
+
+Answers from Alex, passed on by z on 9 December 2026. The questions that are still open are in [issue #3](https://github.com/svacidrain/svacidrain.github.io/issues/3).
+
+| Point | Answer |
+|---|---|
+| Concept | 01 Story |
+| Length of the boat | 38 ft |
+| Year he left Falmouth | 2019, as on the current site |
+| The timeline "The voyage so far" and the chapter texts | Good as they are |
+| The hospital photo and the cockpit photo with six crew | May be shown. The photo came from Alex himself. |
+| Where the boat is | Port Arthur, Texas, is correct |
+| Instagram `sv.acid.rain` and Facebook `kurt.fisher.547` | Both are the right accounts |
 
 ## Looked for and not found
 
